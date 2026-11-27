@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b25">
+<title>MTUMBUKA Shop Manager v7.0 — Test</title>
+<style>
+:root{--ink:#142b25;--muted:#687871;--green:#176b4b;--green2:#e8f4ed;--gold:#e9b949;--bg:#f4f7f5;--line:#e2e9e4;--white:#fff;--red:#b33d3d;--shadow:0 8px 28px rgba(19,48,37,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.top{background:#102b25;color:white;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}.brand{font-weight:850;letter-spacing:.4px}.brand small{display:block;color:#b8d1c3;font-size:11px;font-weight:500}.top-right{font-size:12px;color:#c8ddd2;text-align:right}.shell{max-width:1100px;margin:auto;padding:18px}.notice{background:#fff7df;border:1px solid #f1dfaa;border-radius:12px;padding:12px 14px;font-size:13px;margin-bottom:16px}.businessbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.businessbar select{background:white;border:1px solid var(--line);border-radius:10px;padding:10px;min-width:190px}.tag{font-size:11px;background:#e7f3eb;color:#176b4b;border-radius:30px;padding:5px 9px;font-weight:700}.layout{display:grid;grid-template-columns:220px 1fr;gap:18px}.side,.panel,.stat{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.side{padding:10px;height:max-content}.nav{width:100%;text-align:left;border:0;background:transparent;padding:12px;border-radius:9px;color:#40534a;font-weight:650}.nav.active,.nav:hover{background:var(--green2);color:var(--green)}.content{min-width:0}.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 0 15px}.heading h1{font-size:23px;margin:0}.heading p{margin:4px 0 0;color:var(--muted);font-size:13px}.btn{border:0;border-radius:9px;padding:10px 13px;background:var(--green);color:white;font-weight:700}.btn.secondary{background:#edf3ef;color:var(--ink)}.btn:active{transform:scale(.98)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.stat{padding:15px}.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:22px;margin-top:5px}.panel{padding:17px;margin-bottom:15px}.panel h2{font-size:16px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}.row strong{display:block}.row small{color:var(--muted)}.pill{font-size:11px;border-radius:30px;padding:4px 8px;background:#edf3ef;color:#40584b;white-space:nowrap}.pill.pending{background:#fff2d1;color:#78570b}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:650}.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}.field input,.field select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:white}.field.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.hidden{display:none!important}.footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}.mobile-nav{display:none}
+@media(max-width:720px){.shell{padding:12px}.layout{grid-template-columns:1fr}.side{display:flex;overflow-x:auto;gap:4px;padding:6px}.nav{white-space:nowrap;width:auto;padding:10px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.heading{align-items:flex-start}.heading h1{font-size:20px}.top-right{font-size:10px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">MTUMBUKA <span style="color:#e9b949">SHOP MANAGER</span><small>Version 7.0 · Architecture test</small></div>
+  <div class="top-right">TEST ENVIRONMENT<br><strong>Not connected to live business data</strong></div>
+</header>
+<main class="shell">
+  <div class="notice"><strong>Prototype only:</strong> this page demonstrates the proposed v7.0 screens. It does not save to Supabase, process payments, enforce permissions, or synchronize devices. Do not enter real customer or business information.</div>
+  <div class="businessbar">
+    <label for="businessSelect"><strong>Business:</strong></label>
+    <select id="businessSelect"><option>MTUMBUKA Demo Grocery</option><option>Demo Business Two</option></select>
+    <span class="tag">2 demo branches</span><span class="tag">Offline-ready design concept</span>
+  </div>
+  <div class="layout">
+    <nav class="side" aria-label="Main navigation">
+      <button class="nav active" data-page="overview">Overview</button>
+      <button class="nav" data-page="branches">Branches</button>
+      <button class="nav" data-page="owners">Ownership</button>
+      <button class="nav" data-page="team">Team & access</button>
+      <button class="nav" data-page="governance">Approvals</button>
+      <button class="nav" data-page="sync">Sync status</button>
+    </nav>
+    <section class="content">
+      <div id="overview" class="page">
+        <div class="heading"><div><h1>Business overview</h1><p>A simple view of your business structure.</p></div><span class="pill">DEMO DATA</span></div>
+        <div class="stats"><div class="stat"><span>Branches</span><strong>2</strong></div><div class="stat"><span>Owners</span><strong>2</strong></div><div class="stat"><span>Employees (excluding owners)</span><strong>3</strong></div></div>
+        <div class="panel"><h2>Business structure</h2>
+          <div class="row"><div><strong>MTUMBUKA Demo Grocery</strong><small>One business · shared customer database</small></div><span class="pill">Business</span></div>
+          <div class="row"><div><strong>Main Branch</strong><small>Blantyre · 3 team members</small></div><span class="pill">Branch</span></div>
+          <div class="row"><div><strong>Market Branch</strong><small>Blantyre · 1 team member</small></div><span class="pill">Branch</span></div>
+        </div>
+        <div class="panel"><h2>Important governance rules</h2>
+          <div class="row"><div><strong>Ordinary decisions</strong><small>Follow assigned roles and permissions.</small></div></div>
+          <div class="row"><div><strong>Major business decisions</strong><small>Require approval from owners holding more than 50% of ownership.</small></div></div>
+          <div class="row"><div><strong>Ownership changes</strong><small>Require unanimous approval from all existing owners and acceptance by the incoming owner.</small></div></div>
+        </div>
+      </div>
+      <div id="branches" class="page hidden">
+        <div class="heading"><div><h1>Branches</h1><p>Branches belong to one business and share its customer database.</p></div><button class="btn" onclick="demoMessage()">＋ Add branch</button></div>
+        <div class="panel"><h2>Business branches</h2>
+          <div class="row"><div><strong>Main Branch</strong><small>Blantyre · 3 team members</small></div><span class="pill">Active</span></div>
+          <div class="row"><div><strong>Market Branch</strong><small>Blantyre · 1 team member</small></div><span class="pill">Active</span></div>
+          <p class="muted">All branches within this business share one product catalogue and category system. Each branch keeps its own stock quantities. Every transaction records the branch that handled it. Customer records are shared across branches within this business and remain separate between different businesses.</p>
+        </div>
+      </div>
+      <div id="owners" class="page hidden">
+        <div class="heading"><div><h1>Business ownership</h1><p>Ownership percentages are separate from staff roles.</p></div><span class="pill">TOTAL: 100%</span></div>
+        <div class="panel"><h2>Current owners — sample only</h2>
+          <div class="row"><div><strong>Owner A</strong><small>Ownership share</small></div><strong>60%</strong></div>
+          <div class="row"><div><strong>Owner B</strong><small>Ownership share</small></div><strong>40%</strong></div>
+          <p class="muted">All ownership shares must total exactly 100%. Adding or removing owners, transferring shares, or changing percentages requires approval from every existing owner and acceptance by the incoming owner.</p>
+        </div>
+        <div class="panel"><h2>Ownership change process</h2><p class="muted">A request stays pending until every required existing owner approves and the incoming owner accepts. If an existing owner does not respond, current ownership and permissions remain unchanged.</p></div>
+      </div>
+      <div id="team" class="page hidden">
+        <div class="heading"><div><h1>Team & access</h1><p>One employee may receive access to more than one business through explicit membership.</p></div><button class="btn" onclick="demoMessage()">＋ Invite member</button></div>
+        <div class="panel"><h2>Demo team</h2>
+          <div class="tablewrap"><table><thead><tr><th>Member</th><th>Business role</th><th>Branch access</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Owner A</td><td>Owner</td><td>All branches</td><td>Active</td></tr>
+          <tr><td>Owner B</td><td>Owner</td><td>All branches</td><td>Active</td></tr>
+          <tr><td>Staff One</td><td>Cashier</td><td>Main Branch</td><td>Active</td></tr>
+          <tr><td>Staff Two</td><td>Stock Manager</td><td>Main Branch</td><td>Active</td></tr>
+          <tr><td>Staff Three</td><td>Cashier</td><td>Market Branch</td><td>Active</td></tr>
+          </tbody></table></div>
+          <p class="muted">Employees are counted separately from owners. An employee may access multiple businesses or branches only through explicit membership and assigned permissions. Roles define permitted actions. Ownership percentage does not automatically grant staff permissions.</p>
+        </div>
+      </div>
+      <div id="governance" class="page hidden">
+        <div class="heading"><div><h1>Approvals & decisions</h1><p>Governance workflow concept.</p></div></div>
+        <div class="panel"><h2>Decision levels</h2>
+          <div class="row"><div><strong>Level 1 · Ordinary</strong><small>Handled by members with the required assigned permission.</small></div><span class="pill">Role-based</span></div>
+          <div class="row"><div><strong>Level 2 · Major business decision</strong><small>More than 50% of total ownership must approve.</small></div><span class="pill">Over 50%</span></div>
+          <div class="row"><div><strong>Level 3 · Ownership change</strong><small>Every existing owner must approve; incoming owner must accept.</small></div><span class="pill">Unanimous</span></div>
+        </div>
+        <div class="panel"><h2>Pending requests</h2><div class="empty">No demo approval requests at the moment.</div></div>
+      </div>
+      <div id="sync" class="page hidden">
+        <div class="heading"><div><h1>Sync status</h1><p>Offline-operation design concept.</p></div><span class="pill pending">Demo only</span></div>
+        <div class="panel"><h2>Device synchronization</h2>
+          <div class="row"><div><strong>Sales and stock operations</strong><small>Permitted operations may be recorded offline and queued for synchronization.</small></div><span class="pill">Design approved</span></div>
+          <div class="row"><div><strong>Pending changes</strong><small>Must be clearly marked until confirmed by the server.</small></div><span class="pill pending">Pending</span></div>
+          <div class="row"><div><strong>Duplicate protection</strong><small>Synchronization must prevent duplicate transactions.</small></div><span class="pill">Required</span></div>
+          <div class="row"><div><strong>Conflict protection</strong><small>Conflicts must be detected, not silently overwritten.</small></div><span class="pill">Required</span></div>
+          <div class="row"><div><strong>Automatic pause on conflict</strong><small>Synchronization automatically pauses when a stock or transaction conflict is detected. Records stay protected until the conflict is safely resolved.</small></div><span class="pill pending">Safety pause</span></div>
+          <div class="row"><div><strong>Sensitive governance actions</strong><small>Ownership changes, major approvals and administrator recovery require online server confirmation.</small></div><span class="pill">Online required</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="footer">MTUMBUKA Shop Manager v7.0 · Cloudflare test prototype · No live records connected</div>
+</main>
+<script>
+function demoMessage(){alert("This is a visual prototype. Adding members and branches will be enabled after the v7.0 backend and permission rules are implemented.");}
+document.querySelectorAll(".nav").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll(".nav").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+    button.classList.add("active");
+    document.getElementById(button.dataset.page).classList.remove("hidden");
+  });
+});
+document.getElementById("businessSelect").addEventListener("change",()=>{
+  alert("Business switching is a screen demonstration only. No real business data is loaded.");
+});
+</script>
+</body>
+</html>
