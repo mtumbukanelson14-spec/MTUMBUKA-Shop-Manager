@@ -625,7 +625,6 @@ window.mtsmCloudRefreshUI=function(){
   var SESSIONKEY='mtsm_cloud_session_v61';
   var CLOUD_TABLE='mtsm_cloud_data';
   var pushTimer=null;
-  var originalSave=window.save;
 
   function cfg(){try{return JSON.parse(MTSMStore.getItem(CFGKEY)||'null')}catch(e){return null}}
   function sess(){try{return JSON.parse(sessionStorage.getItem(SESSIONKEY)||'null')}catch(e){return null}}
