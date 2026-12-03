@@ -896,7 +896,6 @@ window.mtsmCloudRefreshUI=function(){
   }
   window.renderCloudV61=renderCloudV61; window.renderCloud=renderCloudV61;
   window.saveCloudConfig=cloudSaveConfig;window.cloudSignUp=cloudSignUp;window.cloudSignIn=cloudSignIn;window.cloudSignOut=cloudSignOut;window.testCloud=testCloud;window.pushCloud=pushCloud;window.pullCloud=pullCloud;window.syncNow=syncNow;window.refreshCloud=refreshCloud;
-  if(originalSave){window.save=function(){localEditRevision++;originalSave.apply(this,arguments);scheduleCloudPush()}}
   startAutoSync();
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')pollForRemoteChanges()});
   document.addEventListener('click',function(e){
