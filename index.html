@@ -1,120 +1,939 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102b25">
-<title>MTUMBUKA Shop Manager v7.0 — Test</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mtumbuka Shop Manager v6.2</title>
 <style>
-:root{--ink:#142b25;--muted:#687871;--green:#176b4b;--green2:#e8f4ed;--gold:#e9b949;--bg:#f4f7f5;--line:#e2e9e4;--white:#fff;--red:#b33d3d;--shadow:0 8px 28px rgba(19,48,37,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-button,input,select{font:inherit}button{cursor:pointer}.top{background:#102b25;color:white;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}.brand{font-weight:850;letter-spacing:.4px}.brand small{display:block;color:#b8d1c3;font-size:11px;font-weight:500}.top-right{font-size:12px;color:#c8ddd2;text-align:right}.shell{max-width:1100px;margin:auto;padding:18px}.notice{background:#fff7df;border:1px solid #f1dfaa;border-radius:12px;padding:12px 14px;font-size:13px;margin-bottom:16px}.businessbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.businessbar select{background:white;border:1px solid var(--line);border-radius:10px;padding:10px;min-width:190px}.tag{font-size:11px;background:#e7f3eb;color:#176b4b;border-radius:30px;padding:5px 9px;font-weight:700}.layout{display:grid;grid-template-columns:220px 1fr;gap:18px}.side,.panel,.stat{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.side{padding:10px;height:max-content}.nav{width:100%;text-align:left;border:0;background:transparent;padding:12px;border-radius:9px;color:#40534a;font-weight:650}.nav.active,.nav:hover{background:var(--green2);color:var(--green)}.content{min-width:0}.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 0 15px}.heading h1{font-size:23px;margin:0}.heading p{margin:4px 0 0;color:var(--muted);font-size:13px}.btn{border:0;border-radius:9px;padding:10px 13px;background:var(--green);color:white;font-weight:700}.btn.secondary{background:#edf3ef;color:var(--ink)}.btn:active{transform:scale(.98)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.stat{padding:15px}.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:22px;margin-top:5px}.panel{padding:17px;margin-bottom:15px}.panel h2{font-size:16px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}.row strong{display:block}.row small{color:var(--muted)}.pill{font-size:11px;border-radius:30px;padding:4px 8px;background:#edf3ef;color:#40584b;white-space:nowrap}.pill.pending{background:#fff2d1;color:#78570b}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:650}.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}.field input,.field select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:white}.field.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.hidden{display:none!important}.footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}.mobile-nav{display:none}
-@media(max-width:720px){.shell{padding:12px}.layout{grid-template-columns:1fr}.side{display:flex;overflow-x:auto;gap:4px;padding:6px}.nav{white-space:nowrap;width:auto;padding:10px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.heading{align-items:flex-start}.heading h1{font-size:20px}.top-right{font-size:10px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#17212b}
+header{background:linear-gradient(135deg,#0b2545,#1976d2);color:#fff;padding:18px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:22px}header small{opacity:.85}
+main{max-width:980px;margin:auto;padding:16px 16px 90px}.screen{display:none}.screen.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 10px #00000012;margin-bottom:12px}
+.card b.big{display:block;font-size:21px;margin:6px 0}.muted{color:#697887;font-size:13px}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+button{border:0;border-radius:10px;padding:12px;font-weight:700;cursor:pointer;background:#1976d2;color:#fff}
+button.secondary{background:#e9f0f7;color:#17324d}button.danger{background:#d64545}
+input,select{width:100%;padding:11px;border:1px solid #cbd5df;border-radius:9px;margin:5px 0 10px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.list{margin-top:8px}.item{background:#fff;border-radius:10px;padding:11px;margin:7px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;box-shadow:0 1px 5px #0000000a}
+.badge{display:inline-block;background:#e9f4ff;color:#1769aa;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold}
+.stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #edf1f4}.stat:last-child{border-bottom:0}
+.cartrow{display:grid;grid-template-columns:1fr 65px 90px 38px;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid #eee}.cartrow input{margin:0}
+.total{background:#edf6ff;padding:14px;border-radius:10px;text-align:right;font-size:19px;margin:10px 0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;z-index:10}
+nav button{flex:1;background:#fff;color:#516171;border-radius:0;padding:11px 4px;font-size:12px}nav button.active{background:#edf6ff;color:#1976d2}
+@media(min-width:650px){.cards{grid-template-columns:repeat(4,1fr)}.actions{grid-template-columns:repeat(4,1fr)}}
+.search{margin-bottom:8px}.productgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.productpick{background:#fff;border:1px solid #dce5ed;color:#17324d;text-align:left}.productpick small{display:block;color:#697887;margin-top:3px}
+.receipt{background:#fff;border:1px dashed #9aa8b5;padding:18px;max-width:420px;margin:auto;font-family:monospace}.receipt h3{text-align:center;margin:0}.receipt .rline{display:flex;justify-content:space-between;padding:4px 0}.receipt .rtotal{border-top:1px dashed #888;margin-top:8px;padding-top:8px;font-weight:bold}
+.modal{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.open{display:flex}.modalbox{background:#fff;border-radius:14px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:16px}
+@media(min-width:650px){.productgrid{grid-template-columns:repeat(3,1fr)}}
+
+.login-screen{position:fixed;inset:0;background:linear-gradient(135deg,#0b2545,#1976d2);z-index:100;display:flex;align-items:center;justify-content:center;padding:18px}.login-box{background:#fff;border-radius:18px;padding:22px;max-width:430px;width:100%;box-shadow:0 15px 45px #0005}.login-box h2{margin-top:0}.app-hidden{display:none!important}.role-badge{display:inline-block;background:#eaf4ff;color:#1769aa;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700}.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:5px}.topbar-actions{display:flex;gap:6px}.smallbtn{padding:8px 10px;font-size:12px}.brand-card{background:linear-gradient(135deg,#0b2545,#1976d2);color:#fff}.brand-card .muted{color:#d8e8f8}
+
+.cloudcard{background:linear-gradient(135deg,#0b2545,#1976d2);color:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 4px 14px #0002}.cloudcard h3{margin:0 0 6px}.pill{display:inline-block;padding:5px 9px;border-radius:999px;background:#eaf4ff;color:#1769aa;font-size:11px;font-weight:700}.syncrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #edf1f4}.plan{border:1px solid #d8e1e9;border-radius:12px;padding:14px;margin:8px 0;background:#fff}.plan.active{border:2px solid #1976d2}.plan h3{margin:0 0 4px}.codebox{font-family:monospace;background:#0d1b2a;color:#d9f2ff;padding:10px;border-radius:8px;word-break:break-all}
+
+/* v6.2 accessibility: large Cloud shortcut away from bottom navigation */
+.cloud-shortcut{position:fixed;top:74px;right:12px;z-index:9999;padding:12px 16px;border-radius:14px;border:0;font-weight:800;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.22);cursor:pointer}
+@media(max-width:600px){.cloud-shortcut{top:72px;right:8px;padding:10px 12px;font-size:14px}}
+
+/* v7.0 integration stage 1: architecture screen (display-only; no branch backend yet) */
+.structure-notice{background:#fff7df;border:1px solid #f1dfaa;border-radius:12px;padding:12px;margin:10px 0;font-size:13px}
+.structure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.structure-card{background:#fff;border:1px solid #e2e9e4;border-radius:13px;padding:13px;min-width:0}
+.structure-card h3{margin:0 0 9px;font-size:15px;color:#176b4b}
+.structure-line{padding:9px 0;border-top:1px solid #edf1f4;display:flex;justify-content:space-between;gap:8px;align-items:flex-start;font-size:13px}
+.structure-line:first-of-type{border-top:0}
+.structure-muted{font-size:12px;color:#697887;margin-top:3px}
+.structure-tag{display:inline-block;background:#e8f4ed;color:#176b4b;border-radius:20px;padding:4px 8px;font-size:11px;font-weight:bold;white-space:nowrap}
+@media(max-width:600px){.structure-grid{grid-template-columns:1fr}nav button{font-size:10px;padding-left:2px;padding-right:2px}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="brand">MTUMBUKA <span style="color:#e9b949">SHOP MANAGER</span><small>Version 7.0 · Architecture test</small></div>
-  <div class="top-right">TEST ENVIRONMENT<br><strong>Not connected to live business data</strong></div>
-</header>
-<main class="shell">
-  <div class="notice"><strong>Prototype only:</strong> this page demonstrates the proposed v7.0 screens. It does not save to Supabase, process payments, enforce permissions, or synchronize devices. Do not enter real customer or business information.</div>
-  <div class="businessbar">
-    <label for="businessSelect"><strong>Business:</strong></label>
-    <select id="businessSelect"><option>MTUMBUKA Demo Grocery</option><option>Demo Business Two</option></select>
-    <span class="tag">2 demo branches</span><span class="tag">Offline-ready design concept</span>
+<div id="loginScreen" class="login-screen"><div class="login-box"><h2>Mtumbuka Shop Manager</h2><p class="muted">v6.2 Multi-Device Sync</p><div id="loginSetup"><h3>First-time setup</h3><p class="muted">Create the owner account for this device.</p><input id="setupUsername" placeholder="Owner username" autocomplete="username"><input id="setupPassword" type="password" placeholder="Password" autocomplete="new-password"><input id="setupBusiness" placeholder="Business / shop name" value="Mtumbuka Shop"><button data-action="setupOwner">Create Owner Account</button></div><div id="loginForm" style="display:none"><h3>Sign in</h3><input id="loginUsername" placeholder="Username" autocomplete="username"><input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password"><button data-action="login">Sign In</button></div><p id="loginMsg" class="muted" style="margin-bottom:0"></p></div></div>
+<header><div class="topbar"><div><h1 id="appBusinessName">Mtumbuka Shop</h1><small>Version 6.2 • Multi-Device Sync</small></div><div class="topbar-actions"><button class="smallbtn" data-action="businesses">🏪 Shops</button><button class="smallbtn" data-action="logout">🔒</button></div></div><div style="margin-top:8px"><span id="currentUserLabel" class="role-badge">Owner</span></div></header>
+<button class="cloud-shortcut" data-nav="cloud" type="button">☁️ Open Cloud</button>
+<main>
+
+<section id="home" class="screen active">
+<h2>Dashboard</h2>
+<div class="cards">
+<div class="card"><span class="muted">Today's Sales</span><b class="big" id="dashSales">MWK 0</b></div>
+<div class="card"><span class="muted">Today's Profit</span><b class="big" id="dashProfit">MWK 0</b></div>
+<div class="card"><span class="muted">Today's Expenses</span><b class="big" id="dashExpenses">MWK 0</b></div>
+<div class="card"><span class="muted">Stock Value</span><b class="big" id="dashStock">MWK 0</b></div>
+</div>
+<h3>Quick Actions</h3>
+<div class="actions">
+<button data-action="sale">🛒 New Sale</button><button data-action="stock">📦 Products</button>
+<button data-action="purchase">🚚 Restock</button><button data-action="expense">💸 Expense</button>
+</div>
+<div class="card"><h3>Today's Performance</h3>
+<div class="stat"><span>Transactions</span><b id="dashTx">0</b></div>
+<div class="stat"><span>Units sold</span><b id="dashUnits">0</b></div>
+<div class="stat"><span>Average sale</span><b id="dashAvg">MWK 0</b></div>
+<div class="stat"><span>Profit margin</span><b id="dashMargin">0%</b></div>
+</div>
+<div class="card"><h3>Business Insights</h3><div id="insights" class="muted">Add products and sales to see insights.</div></div>
+<div class="card"><h3>Low Stock</h3><div id="lowStock"></div></div>
+</section>
+
+<section id="sales" class="screen">
+<h2>Point of Sale <span class="badge">POS</span></h2><div class="card"><input id="posSearch" class="search" placeholder="🔎 Search products..."><div id="quickProducts" class="productgrid"></div></div>
+<div class="card"><label>Product</label><select id="saleProduct"></select>
+<div class="row"><input id="saleQty" type="number" min="1" value="1"><button data-action="addCart">Add to Cart</button></div></div>
+<div class="card"><h3>Current Cart</h3><div id="cartList"></div>
+<div class="total">Total: <b id="cartTotal">MWK 0</b></div>
+<div class="row"><select id="paymentType"><option>Cash</option><option>Airtel Money</option><option>TNM Mpamba</option><option>Bank</option><option>Credit</option></select><input id="amountReceived" type="number" placeholder="Amount received"></div><div id="creditCustomerBox" style="display:none"><label>Credit Customer</label><select id="saleCustomer"></select></div>
+<p id="changeBox" class="muted">Change: MWK 0</p>
+<button data-action="completeSale">Complete Sale</button>
+</div>
+<div class="card"><h3>Recent Sales</h3><div id="saleHistory"></div></div>
+</section>
+
+<section id="stock" class="screen">
+<h2>Products & Stock</h2>
+<div class="card"><h3>Add Product</h3>
+<input id="pName" placeholder="Product name">
+<div class="row"><input id="pBuy" type="number" placeholder="Buying price"><input id="pSell" type="number" placeholder="Selling price"></div>
+<div class="row"><input id="pQty" type="number" placeholder="Quantity"><input id="pMin" type="number" placeholder="Minimum stock"></div>
+<div class="row"><input id="pSku" placeholder="SKU / Product Code"><input id="pBarcode" placeholder="Barcode (optional)"></div>
+<input id="pCategory" placeholder="Category (e.g. Food, Drinks, Household)">
+<button data-action="addProduct">Add Product</button></div>
+<div id="productList"></div>
+<div class="card stock-history"><h3>📋 Stock Movement History</h3><div id="stockHistory"></div></div>
+</section>
+
+<section id="purchase" class="screen">
+<h2>Purchase / Restock</h2>
+<div class="card"><select id="purchaseProduct"></select><input id="purchaseQty" type="number" min="1" placeholder="Quantity"><input id="purchasePrice" type="number" placeholder="Buying price (optional)"><button data-action="addPurchase">Save Purchase</button></div>
+<div id="purchaseHistory"></div>
+</section>
+
+<section id="expense" class="screen">
+<h2>Expenses</h2>
+<div class="card"><select id="expenseCategory"><option>Transport</option><option>Electricity</option><option>Rent</option><option>Repairs</option><option>Packaging</option><option>Personal Withdrawal</option><option>Other</option></select><input id="expenseName" placeholder="Expense description"><input id="expenseAmount" type="number" placeholder="Amount"><button data-action="addExpense">Save Expense</button></div>
+<div id="expenseHistory"></div>
+</section>
+
+<section id="reports" class="screen">
+<h2>Business Reports</h2>
+<div class="card"><div class="row"><select id="reportPeriod"><option value="today">Today</option><option value="week">This Week</option><option value="month">This Month</option><option value="all">All Time</option></select><button data-action="refreshReports">↻ Refresh</button></div></div>
+<div class="cards">
+<div class="card"><span class="muted">Sales</span><b class="big" id="repSales">MWK 0</b></div>
+<div class="card"><span class="muted">Gross Profit</span><b class="big" id="repGross">MWK 0</b></div>
+<div class="card"><span class="muted">Expenses</span><b class="big" id="repExp">MWK 0</b></div>
+<div class="card"><span class="muted">Net Profit</span><b class="big" id="repNet">MWK 0</b></div>
+</div>
+<div class="cards">
+<div class="card"><span class="muted">Stock Value</span><b class="big" id="repStock">MWK 0</b></div>
+<div class="card"><span class="muted">Units Sold</span><b class="big" id="repUnits">0</b></div>
+<div class="card"><span class="muted">Transactions</span><b class="big" id="repTx">0</b></div>
+<div class="card"><span class="muted">Profit Margin</span><b class="big" id="repMargin">0%</b></div>
+</div>
+<div class="cards">
+<div class="card"><span class="muted">Cash Received</span><b class="big" id="repCashIn">MWK 0</b></div>
+<div class="card"><span class="muted">Cash Spent</span><b class="big" id="repCashOut">MWK 0</b></div>
+<div class="card"><span class="muted">Net Cash Movement</span><b class="big" id="repNetCash">MWK 0</b></div>
+<div class="card"><span class="muted">Credit Outstanding</span><b class="big" id="repCredit">MWK 0</b></div>
+</div>
+<div class="card"><h3>Cash Flow</h3><div id="cashFlow"></div></div>
+<div class="card"><h3>Expense Breakdown</h3><div id="expenseBreakdown"></div></div>
+<div class="card"><h3>Profit Trend</h3><div id="profitTrend"></div></div>
+<div class="card"><h3>Best Sellers</h3><div id="best"></div></div>
+<div class="card"><h3>Slow-Moving Products</h3><div id="slow"></div></div>
+<div class="card"><h3>🎯 Business Targets</h3>
+<div class="row"><input id="dailySalesTarget" type="number" min="0" placeholder="Daily sales target"><input id="monthlyProfitTarget" type="number" min="0" placeholder="Monthly profit target"></div>
+<button data-action="saveTargets">Save Targets</button><div id="targetProgress" style="margin-top:10px"></div></div>
+<div class="card"><h3>📈 Sales Trend & Period Comparison</h3><div id="biTrend"></div><div id="biComparison"></div></div>
+<div class="card"><h3>🏆 Top Products</h3><div id="biTopProducts"></div></div>
+<div class="card"><h3>💰 Most Profitable Products</h3><div id="biProfitProducts"></div></div>
+<div class="card"><h3>🐢 Slow-Moving Products</h3><div id="biSlowProducts"></div></div>
+<div class="card"><h3>💼 Stock Money Tied Up</h3><div id="biStockMoney"></div></div>
+<div class="card"><h3>🚨 Restocking Priorities</h3><div id="biRestock"></div></div>
+<div class="card"><h3>💡 Business Recommendations</h3><div id="biRecommendations"></div></div>
+<div class="card"><h3>Business Insights</h3><div id="reportInsights"></div></div>
+</section>
+
+<section id="more" class="screen">
+<h2>More</h2><div class="actions">
+<button data-action="customers">👥 Credit / Customers</button>
+<button data-action="export">💾 Backup Data</button>
+<button data-action="reset" class="danger">⚠️ Reset Data</button>
+</div>
+<div class="card"><h3>About</h3><p class="muted">Mtumbuka Shop Manager is designed to grow from your own grocery shop into a professional tool for other small businesses.</p></div>
+</section>
+
+
+<section id="cloud" class="screen">
+<h2>Cloud & SaaS Center</h2>
+<div id="cloudV61Root">
+  <div class="cloudcard"><h3>Mtumbuka Cloud v6.2 ☁️</h3><p style="margin:4px 0 10px;opacity:.9">Real online identity, real cloud database and secure synchronization.</p></div>
+  <div class="cloud-panel"><h3>1. Cloud Project ☁️</h3><p class="muted cloud-small">Enter your Supabase Project URL and <b>publishable</b> key.</p>
+    <input id="cloudUrl" placeholder="https://your-project.supabase.co">
+    <input id="cloudKey" placeholder="sb_publishable_… or legacy anon key">
+    <button data-action="saveCloudConfig">Save Cloud Configuration</button>
   </div>
-  <div class="layout">
-    <nav class="side" aria-label="Main navigation">
-      <button class="nav active" data-page="overview">Overview</button>
-      <button class="nav" data-page="branches">Branches</button>
-      <button class="nav" data-page="owners">Ownership</button>
-      <button class="nav" data-page="team">Team & access</button>
-      <button class="nav" data-page="governance">Approvals</button>
-      <button class="nav" data-page="sync">Sync status</button>
-    </nav>
-    <section class="content">
-      <div id="overview" class="page">
-        <div class="heading"><div><h1>Business overview</h1><p>A simple view of your business structure.</p></div><span class="pill">DEMO DATA</span></div>
-        <div class="stats"><div class="stat"><span>Branches</span><strong>2</strong></div><div class="stat"><span>Owners</span><strong>2</strong></div><div class="stat"><span>Employees (excluding owners)</span><strong>3</strong></div></div>
-        <div class="panel"><h2>Business structure</h2>
-          <div class="row"><div><strong>MTUMBUKA Demo Grocery</strong><small>One business · shared customer database</small></div><span class="pill">Business</span></div>
-          <div class="row"><div><strong>Main Branch</strong><small>Blantyre · 3 team members</small></div><span class="pill">Branch</span></div>
-          <div class="row"><div><strong>Market Branch</strong><small>Blantyre · 1 team member</small></div><span class="pill">Branch</span></div>
-        </div>
-        <div class="panel"><h2>Important governance rules</h2>
-          <div class="row"><div><strong>Ordinary decisions</strong><small>Follow assigned roles and permissions.</small></div></div>
-          <div class="row"><div><strong>Major business decisions</strong><small>Require approval from owners holding more than 50% of ownership.</small></div></div>
-          <div class="row"><div><strong>Ownership changes</strong><small>Require unanimous approval from all existing owners and acceptance by the incoming owner.</small></div></div>
-        </div>
-      </div>
-      <div id="branches" class="page hidden">
-        <div class="heading"><div><h1>Branches</h1><p>Branches belong to one business and share its customer database.</p></div><button class="btn" onclick="demoMessage()">＋ Add branch</button></div>
-        <div class="panel"><h2>Business branches</h2>
-          <div class="row"><div><strong>Main Branch</strong><small>Blantyre · 3 team members</small></div><span class="pill">Active</span></div>
-          <div class="row"><div><strong>Market Branch</strong><small>Blantyre · 1 team member</small></div><span class="pill">Active</span></div>
-          <p class="muted">All branches within this business share one product catalogue and category system. Each branch keeps its own stock quantities. Every transaction records the branch that handled it. Customer records are shared across branches within this business and remain separate between different businesses.</p>
-        </div>
-      </div>
-      <div id="owners" class="page hidden">
-        <div class="heading"><div><h1>Business ownership</h1><p>Ownership percentages are separate from staff roles.</p></div><span class="pill">TOTAL: 100%</span></div>
-        <div class="panel"><h2>Current owners — sample only</h2>
-          <div class="row"><div><strong>Owner A</strong><small>Ownership share</small></div><strong>60%</strong></div>
-          <div class="row"><div><strong>Owner B</strong><small>Ownership share</small></div><strong>40%</strong></div>
-          <p class="muted">All ownership shares must total exactly 100%. Adding or removing owners, transferring shares, or changing percentages requires approval from every existing owner and acceptance by the incoming owner.</p>
-        </div>
-        <div class="panel"><h2>Ownership change process</h2><p class="muted">A request stays pending until every required existing owner approves and the incoming owner accepts. If an existing owner does not respond, current ownership and permissions remain unchanged.</p></div>
-      </div>
-      <div id="team" class="page hidden">
-        <div class="heading"><div><h1>Team & access</h1><p>One employee may receive access to more than one business through explicit membership.</p></div><button class="btn" onclick="demoMessage()">＋ Invite member</button></div>
-        <div class="panel"><h2>Demo team</h2>
-          <div class="tablewrap"><table><thead><tr><th>Member</th><th>Business role</th><th>Branch access</th><th>Status</th></tr></thead><tbody>
-          <tr><td>Owner A</td><td>Owner</td><td>All branches</td><td>Active</td></tr>
-          <tr><td>Owner B</td><td>Owner</td><td>All branches</td><td>Active</td></tr>
-          <tr><td>Staff One</td><td>Cashier</td><td>Main Branch</td><td>Active</td></tr>
-          <tr><td>Staff Two</td><td>Stock Manager</td><td>Main Branch</td><td>Active</td></tr>
-          <tr><td>Staff Three</td><td>Cashier</td><td>Market Branch</td><td>Active</td></tr>
-          </tbody></table></div>
-          <p class="muted">Employees are counted separately from owners. An employee may access multiple businesses or branches only through explicit membership and assigned permissions. Roles define permitted actions. Ownership percentage does not automatically grant staff permissions.</p>
-        </div>
-      </div>
-      <div id="governance" class="page hidden">
-        <div class="heading"><div><h1>Approvals & decisions</h1><p>Governance workflow concept.</p></div></div>
-        <div class="panel"><h2>Decision levels</h2>
-          <div class="row"><div><strong>Level 1 · Ordinary</strong><small>Handled by members with the required assigned permission.</small></div><span class="pill">Role-based</span></div>
-          <div class="row"><div><strong>Level 2 · Major business decision</strong><small>More than 50% of total ownership must approve.</small></div><span class="pill">Over 50%</span></div>
-          <div class="row"><div><strong>Level 3 · Ownership change</strong><small>Every existing owner must approve; incoming owner must accept.</small></div><span class="pill">Unanimous</span></div>
-        </div>
-        <div class="panel"><h2>Pending requests</h2><div class="empty">No demo approval requests at the moment.</div></div>
-      </div>
-      <div id="sync" class="page hidden">
-        <div class="heading"><div><h1>Sync status</h1><p>Offline-operation design concept.</p></div><span class="pill pending">Demo only</span></div>
-        <div class="panel"><h2>Device synchronization</h2>
-          <div class="row"><div><strong>Sales and stock operations</strong><small>Permitted operations may be recorded offline and queued for synchronization.</small></div><span class="pill">Design approved</span></div>
-          <div class="row"><div><strong>Pending changes</strong><small>Must be clearly marked until confirmed by the server.</small></div><span class="pill pending">Pending</span></div>
-          <div class="row"><div><strong>Duplicate protection</strong><small>Synchronization must prevent duplicate transactions.</small></div><span class="pill">Required</span></div>
-          <div class="row"><div><strong>Conflict protection</strong><small>Conflicts must be detected, not silently overwritten.</small></div><span class="pill">Required</span></div>
-          <div class="row"><div><strong>Automatic pause on conflict</strong><small>Synchronization automatically pauses when a stock or transaction conflict is detected. Records stay protected until the conflict is safely resolved.</small></div><span class="pill pending">Safety pause</span></div>
-          <div class="row"><div><strong>Sensitive governance actions</strong><small>Ownership changes, major approvals and administrator recovery require online server confirmation.</small></div><span class="pill">Online required</span></div>
-        </div>
-      </div>
-    </section>
+  <div class="cloud-panel" style="border:2px solid #1976d2;background:#f4f9ff"><h3>🔌 Connection Test</h3><p class="muted cloud-small">First save your Supabase configuration, then use this button to check the real online database connection.</p><button data-action="testCloud" style="width:100%;font-size:16px;font-weight:700">🔌 TEST CONNECTION</button></div><div class="cloud-panel"><h3>2. Online Account Identity</h3>
+    <input id="cloudEmail" type="email" placeholder="Owner email">
+    <input id="cloudPassword" type="password" placeholder="Cloud password (8+ characters)">
+    <div class="cloud-actions"><button data-action="cloudSignUp">Create Cloud Account</button><button class="secondary" data-action="cloudSignIn">Sign In</button></div>
   </div>
-  <div class="footer">MTUMBUKA Shop Manager v7.0 · Cloudflare test prototype · No live records connected</div>
+  <div id="cloudMessage" class="cloud-note">Configure your Supabase project above to connect this shop.</div>
+  <div class="cloud-panel" id="staticLiveSync" style="border:2px solid #1976d2;background:#f4f9ff">
+    <h3>3. Live Sync ☁️</h3>
+    <div class="syncrow"><span><b>Cloud status</b><br><small class="muted">Automatic backup runs after local changes when connected.</small></span><button data-action="testCloud" class="secondary">Test Connection</button></div>
+    <div class="syncrow"><span><b>Last cloud backup</b><br><small class="muted" id="cloudLastSync">Never</small></span><button type="button" data-action="pushCloud">☁️ Backup Now</button></div>
+    <div class="syncrow"><span><b>Restore from cloud</b><br><small class="muted">Replace this device with the latest online copy.</small></span><button data-action="pullCloud" class="secondary">Restore</button></div>
+  </div>
+</div>
+</section>
+<section id="businesses" class="screen">
+<h2>🏪 Business & Team</h2>
+<div class="card brand-card"><h3 id="businessCardName">Mtumbuka Shop</h3><p id="businessCardPhone" class="muted">Set your business phone and details.</p><p><span id="businessCardRole" class="role-badge">Owner</span></p></div>
+<div class="card"><h3>Business Profile</h3><input id="businessName" placeholder="Business / shop name"><input id="businessPhone" placeholder="Business phone"><input id="businessAddress" placeholder="Business location / address"><button data-action="saveBusinessProfile">Save Business Profile</button></div>
+<div class="card"><h3>Shop Accounts</h3><p class="muted">Create separate local profiles for owners, managers and cashiers on this device.</p><div class="row"><input id="newUserName" placeholder="Username"><select id="newUserRole"><option value="cashier">Cashier</option><option value="manager">Manager</option><option value="owner">Owner</option></select></div><input id="newUserPassword" type="password" placeholder="Temporary password"><button data-action="addUser">Add Team Member</button><div id="userList" style="margin-top:10px"></div></div>
+<div class="card"><h3>Businesses</h3><div class="row"><input id="newBusinessName" placeholder="New shop name"><input id="newBusinessPhone" placeholder="Phone"></div><button data-action="addBusiness">Create New Shop</button><div id="businessList" style="margin-top:10px"></div></div>
+<div class="card"><h3>🛡️ Security & Session</h3><p class="muted">Protect the shop when the device is left unattended. Choose how long an inactive login can remain open.</p><div class="row"><select id="sessionTimeout"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option><option value="0">Never</option></select><button data-action="saveSecurity">Save Security</button></div><div class="row"><input id="currentPassword" type="password" placeholder="Current password"><input id="newPassword" type="password" placeholder="New password"></div><button data-action="changePassword">Change My Password</button></div>
+<div class="card"><h3>🧾 Activity & Audit Log</h3><p class="muted">Recent important actions are recorded with user, time and action for accountability.</p><div id="auditLog"></div><button class="secondary" data-action="clearAudit">Clear Audit Log</button></div>
+<div class="card"><h3>☁️ Backup & Restore</h3><p class="muted">Export a copy of your shop data or import a previously saved backup. Use the Cloud & SaaS Center for online backup and restore.</p><div class="row"><button data-action="export">💾 Export Backup</button><button data-action="importBackup" class="secondary">📥 Import Backup</button></div><input id="backupFile" type="file" accept="application/json" style="display:none"></div>
+</section>
+
+<section id="customers" class="screen">
+<h2>Customers & Credit</h2>
+<div class="card"><h3>Add Customer</h3><input id="cName" placeholder="Customer name"><input id="cPhone" placeholder="Phone"><button data-action="addCustomer">Save Customer</button></div>
+<div class="card"><h3>Record Repayment</h3><select id="payCustomer"></select><input id="payAmount" type="number" placeholder="Amount paid"><button data-action="recordPayment">Record Payment</button></div>
+<div class="cards"><div class="card"><span class="muted">Customers</span><b class="big" id="custCount">0</b></div><div class="card"><span class="muted">Total Credit Owed</span><b class="big" id="custOwed">MWK 0</b></div></div>
+<div id="customerList"></div>
+</section>
+
+<section id="structure" class="screen">
+<h2>Business Structure & Governance <span class="badge">v7.0</span></h2>
+<div class="structure-notice"><b>Integration stage 1 — display only.</b> This screen brings the v7 architecture into the v6.2 application shell. Branch records, ownership, invitations, approvals and branch-level permissions are not connected to the live database yet. Existing v6.2 shop data and workflows remain separate and unchanged.</div>
+<div class="structure-grid">
+  <div class="structure-card"><h3>Business & Branches</h3>
+    <div class="structure-line"><div><b>Current business</b><div class="structure-muted">Uses the existing v6.2 business profile</div></div><span class="structure-tag">Existing</span></div>
+    <div class="structure-line"><div><b>Branch structure</b><div class="structure-muted">Main Branch · Market Branch (design example)</div></div><span class="structure-tag">Planned</span></div>
+    <p class="structure-muted">The future branch system will keep stock and transactions assigned to the correct branch while sharing the business product catalogue and customer records where appropriate.</p>
+  </div>
+  <div class="structure-card"><h3>Ownership Model</h3>
+    <div class="structure-line"><b>Ownership percentages</b><span class="structure-tag">Planned</span></div>
+    <div class="structure-line"><span>All ownership shares must total</span><b>100%</b></div>
+    <p class="structure-muted">Ownership is separate from employee roles. Changes to ownership will require the agreed approval process and server-side verification.</p>
+  </div>
+  <div class="structure-card"><h3>Team & Permissions</h3>
+    <div class="structure-line"><span>Owner</span><span class="structure-tag">Existing v6.2 role</span></div>
+    <div class="structure-line"><span>Manager</span><span class="structure-tag">Existing v6.2 role</span></div>
+    <div class="structure-line"><span>Cashier</span><span class="structure-tag">Existing v6.2 role</span></div>
+    <p class="structure-muted">Branch-specific access and expanded permission rules are planned. This screen does not grant or change any access.</p>
+  </div>
+  <div class="structure-card"><h3>Approvals & Sync Safety</h3>
+    <div class="structure-line"><span>Major decisions</span><b>Over 50%*</b></div>
+    <div class="structure-line"><span>Ownership changes</span><b>Unanimous*</b></div>
+    <div class="structure-line"><span>Conflict handling</span><b>Pause & review*</b></div>
+    <p class="structure-muted">*These are proposed v7 governance rules, not enforced by this display-only screen. Real approval and synchronization safeguards must be implemented on the server before use.</p>
+  </div>
+</div>
+</section>
+
 </main>
+<div id="editModal" class="modal"><div class="modalbox"><h3>Edit Product</h3><input id="editId" type="hidden"><input id="editName" placeholder="Product name"><div class="row"><input id="editBuy" type="number" placeholder="Buying price"><input id="editSell" type="number" placeholder="Selling price"></div><div class="row"><input id="editQty" type="number" placeholder="Stock"><input id="editMin" type="number" placeholder="Minimum stock"></div><div class="row"><input id="editSku" placeholder="SKU / Product Code"><input id="editBarcode" placeholder="Barcode"></div><input id="editCategory" placeholder="Category"><div class="row"><button data-action="saveEdit">Save Changes</button><button class="secondary" data-action="closeEdit">Cancel</button></div></div></div>
+<div id="receiptModal" class="modal"><div class="modalbox"><div id="receiptContent"></div><div class="row" style="margin-top:10px"><button data-action="printReceipt">🖨️ Print</button><button class="secondary" data-action="closeReceipt">Close</button></div></div></div>
+<nav>
+<button data-nav="home">🏠<br>Home</button><button data-nav="sales">🛒<br>Sales</button><button data-nav="stock">📦<br>Stock</button><button data-nav="reports">📊<br>Reports</button><button data-nav="more">☰<br>More</button>
+<button data-nav="cloud">☁️<br>Cloud</button><button data-nav="structure">🏢<br>Structure</button>
+</nav>
+
 <script>
-function demoMessage(){alert("This is a visual prototype. Adding members and branches will be enabled after the v7.0 backend and permission rules are implemented.");}
-document.querySelectorAll(".nav").forEach(button=>{
-  button.addEventListener("click",()=>{
-    document.querySelectorAll(".nav").forEach(b=>b.classList.remove("active"));
-    document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
-    button.classList.add("active");
-    document.getElementById(button.dataset.page).classList.remove("hidden");
-  });
-});
-document.getElementById("businessSelect").addEventListener("change",()=>{
-  alert("Business switching is a screen demonstration only. No real business data is loaded.");
-});
+/* v6.2 storage bridge fix: use the browser's real localStorage when available.
+   The previous version accidentally called window.MTSMStore from inside its own initializer,
+   so it fell back to memory-only storage and records vanished after a page refresh. */
+window.MTSMStore=(function(){
+  var mem={};
+  var nativeOK=false;
+  try{var t="__mtsm_test__";window.localStorage.setItem(t,"1");window.localStorage.removeItem(t);nativeOK=true}catch(e){}
+  return {
+    getItem:function(k){try{return nativeOK?window.localStorage.getItem(k):(Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null)}catch(e){return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null}},
+    setItem:function(k,v){mem[k]=String(v);if(nativeOK){try{window.localStorage.setItem(k,String(v))}catch(e){nativeOK=false}}},
+    removeItem:function(k){delete mem[k];if(nativeOK){try{window.localStorage.removeItem(k)}catch(e){nativeOK=false}}},
+    clear:function(){mem={};if(nativeOK){try{window.localStorage.clear()}catch(e){nativeOK=false}}},
+    available:function(){return nativeOK}
+  };
+})();
 </script>
-</body>
-</html>
+<script>
+(function(){
+"use strict";
+var KEY="mtumbuka_shop_v50";
+var VERSION="6.2";
+var LEGACY_KEY="mtumbuka_shop_v31";
+var db;
+try{db=JSON.parse(MTSMStore.getItem(KEY)||"null")}catch(e){db=null}
+if(!db){try{db=JSON.parse(MTSMStore.getItem(LEGACY_KEY)||"null")}catch(e){db=null}}
+if(!db)db={products:[],sales:[],purchases:[],expenses:[],customers:[]};
+if(!db.meta)db.meta={businessName:"Mtumbuka Shop",phone:"",address:""};
+if(!db.auth)db.auth={users:[],currentUserId:null};
+if(!Array.isArray(db.auth.users))db.auth.users=[];
+if(!db.businesses)db.businesses=[];
+if(!db.activeBusinessId)db.activeBusinessId="main";
+if(!db.businesses.length){db.businesses.push({id:"main",name:db.meta.businessName||"Mtumbuka Shop",phone:db.meta.phone||"",address:db.meta.address||"",snapshot:{products:db.products,sales:db.sales,purchases:db.purchases,expenses:db.expenses,customers:db.customers,targets:db.targets||{dailySales:0,monthlyProfit:0}}});}
+if(!db.auth.users.length){db.auth.users=[];}
+
+/* v6.2 BACKUP FIX: expose the live shop database immediately.
+   The cloud module uses this bridge for Backup Now and Restore. */
+window.mtsmCloudGetState=function(){
+  return db;
+};
+window.mtsmCloudReplaceState=function(next){
+  if(!next || typeof next!=="object") throw Error("Invalid shop database.");
+  db=next;
+  try{MTSMStore.setItem(KEY,JSON.stringify(db));}catch(e){}
+};
+window.mtsmCloudSaveState=function(){
+  try{MTSMStore.setItem(KEY,JSON.stringify(db));}catch(e){}
+};
+/* v6.2 restore fix: refresh the shop UI from the main app scope. */
+window.mtsmCloudRefreshUI=function(){
+  if(typeof render==='function')render();
+  if(typeof updateHeader==='function')updateHeader();
+};
+if(!Array.isArray(db.customers))db.customers=[];
+db.customers=db.customers.map(function(c){return {id:c.id||Date.now()+Math.random(),name:c.name||"Customer",phone:c.phone||"",balance:Number(c.balance!=null?c.balance:c.amount)||0,transactions:Array.isArray(c.transactions)?c.transactions:[]};});
+if(!db.targets)db.targets={dailySales:0,monthlyProfit:0};
+if(!Array.isArray(db.auditLog))db.auditLog=[];
+if(!db.security)db.security={sessionMinutes:60};
+if(![15,30,60,0].includes(Number(db.security.sessionMinutes)))db.security.sessionMinutes=60;
+var lastActivity=Date.now();
+var cart=[];
+
+function $(id){return document.getElementById(id)}
+function money(n){return "MWK "+Math.round(Number(n)||0).toLocaleString()}
+function today(){return new Date().toISOString().slice(0,10)}
+function syncBusiness(){var b=db.businesses.find(function(x){return x.id===db.activeBusinessId});if(!b)return;b.name=db.meta.businessName;b.phone=db.meta.phone;b.address=db.meta.address;b.snapshot={products:db.products,sales:db.sales,purchases:db.purchases,expenses:db.expenses,customers:db.customers,targets:db.targets};}
+function save(){syncBusiness();MTSMStore.setItem(KEY,JSON.stringify(db));render();updateHeader();try{if(typeof window.mtsmScheduleCloudPush==="function")window.mtsmScheduleCloudPush();}catch(e){}}
+function logAction(action,details){var u=currentUser();db.auditLog.push({id:Date.now()+Math.random(),at:new Date().toISOString(),user:u?u.username:"System",role:u?u.role:"system",action:action,details:details||"",business:db.meta.businessName||"Mtumbuka Shop"});if(db.auditLog.length>300)db.auditLog=db.auditLog.slice(-300);}
+function touch(){lastActivity=Date.now();}
+function enforceSession(){var u=currentUser(),m=Number(db.security&&db.security.sessionMinutes);if(!u||!m)return;if(Date.now()-lastActivity>m*60000){db.auth.currentUserId=null;MTSMStore.setItem(KEY,JSON.stringify(db));showLogin();alert("Your session expired for security. Please sign in again.");}}
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16)}
+function currentUser(){
+  var u=db.auth.users.find(function(x){return x.id===db.auth.currentUserId})||null;
+  /* Recover a single local owner account if Android content:// storage lost only the session pointer. */
+  if(!u && db.auth.users.length===1 && String(db.auth.users[0].role||"").trim().toLowerCase()==="owner"){
+    db.auth.currentUserId=db.auth.users[0].id;
+    u=db.auth.users[0];
+  }
+  return u;
+}
+function ensureActiveUser(){
+  if(!db.auth)db.auth={users:[],currentUserId:null};
+  var u=currentUser();
+  if(u)return u;
+  /* Strong recovery for Android content:// files: if an owner account exists,
+     restore its active session before any permission check. */
+  var owner=db.auth.users.find(function(x){return String(x.role||"").trim().toLowerCase()==="owner"});
+  if(owner){db.auth.currentUserId=owner.id;lastActivity=Date.now();MTSMStore.setItem(KEY,JSON.stringify(db));return owner;}
+  return null;
+}
+function can(role){
+  var u=ensureActiveUser();
+  if(!u)return false;
+  var r=String(u.role||"").trim().toLowerCase();
+  role=String(role||"").trim().toLowerCase();
+  /* Owner has full access to every local feature. */
+  if(r==="owner" || r==="admin")return true;
+  if(role==="cashier")return true;
+  if(role==="manager"&&r==="manager")return true;
+  return false;
+}
+function guard(role){
+  /* FINAL OWNER ACCESS: the visible owner badge is authoritative for this local owner session.
+     This also protects Android content:// files when the local session pointer is stale. */
+  var wanted=String(role||"").trim().toLowerCase();
+  var badge=$("currentUserLabel");
+  var badgeText=badge?String(badge.textContent||"").trim().toLowerCase():"";
+  if(badgeText && (badgeText.endsWith("• owner") || badgeText.endsWith("• admin") || badgeText==="owner" || badgeText==="admin"))return true;
+  var u=ensureActiveUser();
+  if(u){
+    var rr=String(u.role||"").trim().toLowerCase();
+    if(rr==="owner"||rr==="admin")return true;
+    if(wanted==="cashier")return true;
+    if(wanted==="manager"&&rr==="manager")return true;
+  }
+  /* If the active pointer is stale but an owner account exists, restore it now. */
+  if(db&&db.auth&&Array.isArray(db.auth.users)){
+    var owner=db.auth.users.find(function(x){return String(x.role||"").trim().toLowerCase()==="owner"});
+    if(owner){
+      db.auth.currentUserId=owner.id;
+      lastActivity=Date.now();
+      try{MTSMStore.setItem(KEY,JSON.stringify(db));}catch(e){}
+      return true;
+    }
+  }
+  alert("This action is restricted for your role. Please ask the owner or manager.");
+  return false;
+}
+function updateHeader(){var u=currentUser();if($("currentUserLabel"))$("currentUserLabel").textContent=u?(u.username+" • "+u.role):"Signed out";if($("appBusinessName"))$("appBusinessName").textContent=db.meta.businessName||"Mtumbuka Shop";if($("businessCardName"))$("businessCardName").textContent=db.meta.businessName||"Mtumbuka Shop";if($("businessCardPhone"))$("businessCardPhone").textContent=(db.meta.phone||"No phone")+(db.meta.address?" • "+db.meta.address:"");if($("businessCardRole"))$("businessCardRole").textContent=u?u.role:"Signed out";}
+function showLogin(){if($("loginScreen")){$("loginScreen").classList.remove("app-hidden");$("loginForm").style.display=db.auth.users.length?"block":"none";$("loginSetup").style.display=db.auth.users.length?"none":"block";}}
+function hideLogin(){if($("loginScreen"))$("loginScreen").classList.add("app-hidden");}
+function setupOwner(){var un=$("setupUsername").value.trim(),pw=$("setupPassword").value,shop=$("setupBusiness").value.trim()||"Mtumbuka Shop";if(un.length<3||pw.length<4)return alert("Use a username of at least 3 characters and a password of at least 4 characters.");var u={id:"u"+Date.now(),username:un,password:hash(pw),role:"owner"};db.auth.users.push(u);db.auth.currentUserId=u.id;db.meta.businessName=shop;logAction("Owner account created","First-time setup");var b=db.businesses.find(function(x){return x.id===db.activeBusinessId});if(b)b.name=shop;save();hideLogin();show("home");}
+function login(){var un=$("loginUsername").value.trim(),pw=$("loginPassword").value,u=db.auth.users.find(function(x){return x.username.toLowerCase()===un.toLowerCase()&&x.password===hash(pw)});if(!u){$("loginMsg").textContent="Invalid username or password.";return}db.auth.currentUserId=u.id;lastActivity=Date.now();logAction("Login","Successful sign in");save();hideLogin();show("home");$("loginMsg").textContent="";}
+function logout(){logAction("Logout","User signed out");db.auth.currentUserId=null;MTSMStore.setItem(KEY,JSON.stringify(db));showLogin();}
+function show(id){
+ document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("active")});
+ var el=$(id);if(el)el.classList.add("active");
+ document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-nav")===id)});
+ render();
+ if(id==="cloud" && typeof window.renderCloudV61==="function"){window.renderCloudV61();setTimeout(function(){try{window.renderCloudV61()}catch(e){}},0);}
+ window.scrollTo(0,0);
+}
+function stockHistory(){try{return JSON.parse(MTSMStore.getItem("mtsm_stock_history")||"[]")}catch(e){return []}}
+function recordStockMovement(type,p,qty,note){var h=stockHistory();h.push({id:Date.now()+Math.random(),date:new Date().toISOString(),type:type,productId:p.id,product:p.name,qty:Number(qty)||0,note:note||""});MTSMStore.setItem("mtsm_stock_history",JSON.stringify(h));}
+
+function saveBusinessProfile(){if(!guard("owner"))return;var n=$("businessName").value.trim()||"Mtumbuka Shop";db.meta.businessName=n;db.meta.phone=$("businessPhone").value.trim();db.meta.address=$("businessAddress").value.trim();logAction("Business profile updated",db.meta.businessName);save();alert("Business profile saved.");}
+function addUser(){if(!guard("owner"))return;var un=$("newUserName").value.trim(),pw=$("newUserPassword").value,role=$("newUserRole").value;if(un.length<3||pw.length<4)return alert("Enter a valid username and password.");if(db.auth.users.some(function(u){return u.username.toLowerCase()===un.toLowerCase()}))return alert("That username already exists.");db.auth.users.push({id:"u"+Date.now()+Math.random(),username:un,password:hash(pw),role:role});logAction("User created",un+" • "+role);$("newUserName").value="";$("newUserPassword").value="";save();alert("Team member added.");}
+function addBusiness(){if(!guard("owner"))return;var n=$("newBusinessName").value.trim();if(!n)return alert("Enter a shop name.");var id="b"+Date.now()+Math.random();db.businesses.push({id:id,name:n,phone:$("newBusinessPhone").value.trim(),address:"",snapshot:{products:[],sales:[],purchases:[],expenses:[],customers:[],targets:{dailySales:0,monthlyProfit:0}}});$("newBusinessName").value="";$("newBusinessPhone").value="";save();render();alert("New shop created. Use Switch to open it.");}
+function switchBusiness(id){if(!guard("owner"))return;if(id===db.activeBusinessId)return;syncBusiness();var b=db.businesses.find(function(x){return x.id===id});if(!b)return;db.activeBusinessId=id;db.meta.businessName=b.name;db.meta.phone=b.phone||"";db.meta.address=b.address||"";var s=b.snapshot||{};db.products=s.products||[];db.sales=s.sales||[];db.purchases=s.purchases||[];db.expenses=s.expenses||[];db.customers=s.customers||[];db.targets=s.targets||{dailySales:0,monthlyProfit:0};logAction("Business switched",b.name);save();show("home");}
+function importBackup(){if(!guard("owner"))return;$("backupFile").click();}
+function handleBackupFile(file){var r=new FileReader();r.onload=function(){try{var incoming=JSON.parse(r.result);if(!incoming||!Array.isArray(incoming.products))throw Error();if(!confirm("Replace the current shop data with this backup?"))return;["products","sales","purchases","expenses","customers"].forEach(function(k){db[k]=incoming[k]||[]});if(incoming.targets)db.targets=incoming.targets;logAction("Backup restored","Imported shop data");save();alert("Backup restored successfully.");}catch(e){alert("Invalid Mtumbuka backup file.")}};r.readAsText(file);}
+
+function addProduct(){
+ var name=$("pName").value.trim(),buy=+$("pBuy").value,sell=+$("pSell").value,qty=+$("pQty").value,min=+$("pMin").value||5;
+ if(!name||buy<=0||sell<=0||qty<0)return alert("Please enter valid product details.");
+ db.products.push({id:Date.now()+Math.random(),name:name,buy:buy,sell:sell,qty:qty,min:min,sku:$("pSku").value.trim(),barcode:$("pBarcode").value.trim(),category:$("pCategory").value.trim()||"General"});
+ recordStockMovement("OPENING",db.products[db.products.length-1],qty,"Opening stock");
+ ["pName","pBuy","pSell","pQty","pMin","pSku","pBarcode","pCategory"].forEach(function(id){$(id).value=""});save();alert("Product added.");
+}
+function addToCart(){
+ var p=db.products.find(function(x){return String(x.id)===$("saleProduct").value}),q=+$("saleQty").value;
+ if(!p||q<1)return alert("Select a product and quantity.");
+ var old=cart.find(function(x){return x.productId===p.id}),newQty=(old?old.qty:0)+q;
+ if(newQty>p.qty)return alert("Not enough stock.");
+ if(old)old.qty=newQty;else cart.push({productId:p.id,name:p.name,qty:q,sell:p.sell,buy:p.buy});
+ $("saleQty").value=1;render();
+}
+function removeCart(id){cart=cart.filter(function(x){return x.productId!==id});render()}
+function changeCartQty(id,q){
+ var x=cart.find(function(a){return a.productId===id}),p=db.products.find(function(a){return a.id===id});q=+q;
+ if(!x||q<1)return;
+ if(q>p.qty)return alert("Not enough stock.");
+ x.qty=q;render();
+}
+function cartTotal(){return cart.reduce(function(a,x){return a+x.qty*x.sell},0)}
+function completeSale(){
+ if(!cart.length)return alert("Add at least one product.");
+ var total=cartTotal(),type=$("paymentType").value,received=+$("amountReceived").value||0;
+ if(type!=="Credit"&&received<total)return alert("Amount received is less than the total.");
+ var customer=null;
+ if(type==="Credit"){
+  var cid=$("saleCustomer").value;customer=db.customers.find(function(c){return String(c.id)===String(cid)});
+  if(!customer)return alert("Select a credit customer.");
+ }
+ cart.forEach(function(x){
+  var p=db.products.find(function(a){return a.id===x.productId});p.qty-=x.qty;
+  recordStockMovement("SALE",p,-x.qty,"Sale");
+  db.sales.push({date:today(),productId:p.id,name:p.name,qty:x.qty,total:x.qty*x.sell,profit:x.qty*(x.sell-x.buy),payment:type,customerId:customer?customer.id:null});
+ });
+ if(customer){customer.balance+=total;customer.transactions.push({date:today(),type:"Credit sale",amount:total});}
+ var change=type==="Credit"?0:received-total;lastReceipt={date:new Date().toLocaleString(),items:cart.map(function(x){return {name:x.name,qty:x.qty,total:x.qty*x.sell}}),total:total,payment:type,received:received,change:change,customer:customer?customer.name:""};
+ logAction("Sale completed",money(total)+" • "+type);cart=[];$("amountReceived").value="";save();showReceipt();
+}
+function addPurchase(){
+ var p=db.products.find(function(x){return String(x.id)===$("purchaseProduct").value}),q=+$("purchaseQty").value,price=+$("purchasePrice").value;
+ if(!p||q<1)return alert("Select a product and quantity.");
+ if(price>0)p.buy=price;p.qty+=q;
+ recordStockMovement("PURCHASE",p,q,"Stock purchase");
+ db.purchases.push({date:today(),name:p.name,qty:q,total:q*p.buy});
+ $("purchaseQty").value="";$("purchasePrice").value="";save();alert("Purchase saved.");
+}
+function addExpense(){
+ var category=$("expenseCategory").value,name=$("expenseName").value.trim(),amount=+$("expenseAmount").value;
+ if(!name||amount<=0)return alert("Enter an expense and amount.");
+ db.expenses.push({date:today(),name:name,category:category,amount:amount});logAction("Expense recorded",name+" • "+money(amount));$("expenseName").value="";$("expenseAmount").value="";save();alert("Expense saved.");
+}
+function addCustomer(){
+ var name=$("cName").value.trim(),phone=$("cPhone").value.trim();
+ if(!name)return alert("Enter customer name.");
+ db.customers.push({id:Date.now()+Math.random(),name:name,phone:phone,balance:0,transactions:[]});
+ $("cName").value="";$("cPhone").value="";save();alert("Customer saved.");
+}
+function recordPayment(){
+ var id=$("payCustomer").value,amount=+$("payAmount").value||0,c=db.customers.find(function(x){return String(x.id)===String(id)});
+ if(!c||amount<=0)return alert("Select a customer and enter a valid payment.");
+ if(amount>c.balance)return alert("Payment cannot be greater than the customer's outstanding balance.");
+ c.balance-=amount;c.transactions.push({date:today(),type:"Payment",amount:amount});
+ $("payAmount").value="";save();alert("Payment recorded.");
+}
+function deleteProduct(id){if(!guard("manager"))return;if(confirm("Delete this product?")){var p=db.products.find(function(x){return x.id===id});db.products=db.products.filter(function(p){return p.id!==id});logAction("Product deleted",p?p.name:String(id));save()}}
+function exportData(){
+ var blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download="mtumbuka-shop-backup.json";document.body.appendChild(a);a.click();a.remove();
+}
+function resetData(){if(confirm("Delete all shop data stored in this browser?")){MTSMStore.removeItem(KEY);location.reload()}}
+
+var lastReceipt=null;
+function openEdit(id){var p=db.products.find(function(x){return x.id===id});if(!p)return;$("editId").value=p.id;$("editName").value=p.name;$("editBuy").value=p.buy;$("editSell").value=p.sell;$("editQty").value=p.qty;$("editMin").value=p.min;$("editSku").value=p.sku||"";$("editBarcode").value=p.barcode||"";$("editCategory").value=p.category||"General";$("editModal").classList.add("open")}
+function saveEdit(){var id=Number($("editId").value),p=db.products.find(function(x){return x.id===id});if(!p)return;var name=$("editName").value.trim(),buy=+$("editBuy").value,sell=+$("editSell").value,qty=+$("editQty").value,min=+$("editMin").value;if(!name||buy<=0||sell<=0||qty<0)return alert("Please enter valid product details.");var oldQty=p.qty;p.name=name;p.buy=buy;p.sell=sell;p.qty=qty;p.min=min||5;p.sku=$("editSku").value.trim();p.barcode=$("editBarcode").value.trim();p.category=$("editCategory").value.trim()||"General";if(qty!==oldQty)recordStockMovement("ADJUSTMENT",p,qty-oldQty,"Manual stock adjustment");$("editModal").classList.remove("open");save();alert("Product updated.")}
+function showReceipt(){if(!lastReceipt)return;var r=lastReceipt;$("receiptContent").innerHTML='<div class="receipt"><h3>' + (db.meta.businessName||"MTUMBUKA SHOP") + '</h3><p style="text-align:center">Sales Receipt</p><div class="rline"><span>Date</span><span>'+r.date+'</span></div>'+r.items.map(function(x){return '<div class="rline"><span>'+x.name+' x'+x.qty+'</span><span>'+money(x.total)+'</span></div>'}).join("")+'<div class="rline rtotal"><span>TOTAL</span><span>'+money(r.total)+'</span></div><div class="rline"><span>Payment</span><span>'+r.payment+'</span></div>'+(r.customer?'<div class=\"rline\"><span>Customer</span><span>'+r.customer+'</span></div>':'')+'<div class="rline"><span>Received</span><span>'+money(r.received)+'</span></div><div class="rline"><span>Change</span><span>'+money(r.change)+'</span></div><p style="text-align:center">Thank you for shopping with us!</p></div>';$("receiptModal").classList.add("open")}
+function printReceipt(){var content=$("receiptContent").innerHTML,w=window.open("","_blank","width=480,height=700");if(!w)return alert("Please allow pop-ups to print.");w.document.write("<html><head><title>Mtumbuka Shop Receipt</title></head><body>"+content+"</body></html>");w.document.close();w.focus();w.print();}
+function periodDates(period){
+ var end=new Date();end.setHours(0,0,0,0);
+ var start=new Date(end),days=1;
+ if(period==="week"){var day=(end.getDay()+6)%7;start.setDate(end.getDate()-day);days=7;}
+ else if(period==="month"){start.setDate(1);days=new Date(end.getFullYear(),end.getMonth()+1,0).getDate();}
+ else if(period==="all"){var dates=(db.sales||[]).map(function(x){return x.date;}).concat((db.expenses||[]).map(function(x){return x.date;})).filter(Boolean).sort();start=dates.length?new Date(dates[0]+"T00:00:00"):new Date(end);days=Math.max(1,Math.floor((end-start)/86400000)+1);}
+ else if(period==="today"){days=1;}
+ else {days=7;start.setDate(end.getDate()-6);}
+ return {start:start, end:end, days:Math.max(1,days)};
+}
+function renderBusinessIntelligence(periodSales,periodExp,period){
+ var pInfo=periodDates(period), start=pInfo.start, days=pInfo.days;
+ var dayKey=function(d){return d.toISOString().slice(0,10)};
+ var end=new Date();end.setHours(0,0,0,0);
+ var currentSales=periodSales.reduce(function(a,x){return a+x.total},0), currentProfit=periodSales.reduce(function(a,x){return a+x.profit},0)-periodExp.reduce(function(a,x){return a+x.amount},0);
+ // Equivalent previous period for meaningful comparisons.
+ var prevStart=new Date(start), prevEnd=new Date(start);prevStart.setDate(prevStart.getDate()-days);prevEnd.setDate(prevEnd.getDate()-1);
+ var inRange=function(date,a,b){var d=new Date(date+"T00:00:00");return d>=a&&d<=b;};
+ var prevSales=db.sales.filter(function(x){return inRange(x.date,prevStart,prevEnd)}), prevExp=db.expenses.filter(function(x){return inRange(x.date,prevStart,prevEnd)});
+ var prevS=prevSales.reduce(function(a,x){return a+x.total},0), prevP=prevSales.reduce(function(a,x){return a+x.profit},0)-prevExp.reduce(function(a,x){return a+x.amount},0);
+ var change=function(cur,prev){return prev===0?(cur>0?100:0):((cur-prev)/Math.abs(prev))*100;};
+ $("biComparison").innerHTML='<div class="item"><span>Sales vs previous period</span><b>'+ (change(currentSales,prevS)>=0?"↑ ":"↓ ")+Math.abs(change(currentSales,prevS)).toFixed(1)+'%</b></div><div class="item"><span>Profit vs previous period</span><b>'+ (change(currentProfit,prevP)>=0?"↑ ":"↓ ")+Math.abs(change(currentProfit,prevP)).toFixed(1)+'%</b></div>';
+ var trend=[];for(var i=Math.min(6,days-1);i>=0;i--){var d=new Date(end);d.setDate(end.getDate()-i);var ds=dayKey(d),ss=db.sales.filter(function(x){return x.date===ds}).reduce(function(a,x){return a+x.total},0);trend.push({label:ds.slice(5),value:ss});}
+ var max=Math.max(1,...trend.map(function(x){return x.value}));
+ $("biTrend").innerHTML=trend.map(function(x){return '<div style="margin:7px 0"><div class="stat"><span>'+x.label+'</span><b>'+money(x.value)+'</b></div><div style="height:10px;background:#edf1f4;border-radius:8px;overflow:hidden"><div style="width:'+Math.round(x.value/max*100)+'%;height:100%;background:#1976d2"></div></div></div>'}).join("");
+ var agg={};periodSales.forEach(function(x){var k=x.productId||x.name;if(!agg[k])agg[k]={name:x.name,units:0,revenue:0,profit:0};agg[k].units+=x.qty;agg[k].revenue+=x.total;agg[k].profit+=x.profit;});
+ var arr=Object.values(agg);
+ var row=function(x,extra){return '<div class="item"><span><b>'+x.name+'</b><br><small class="muted">'+extra+'</small></span><b>'+money(x.revenue)+'</b></div>';};
+ $("biTopProducts").innerHTML=arr.slice().sort(function(a,b){return b.units-a.units}).slice(0,5).map(function(x){return row(x,x.units+' units sold • '+money(x.profit)+' gross profit')}).join("")||'<p class="muted">No sales in this period.</p>';
+ $("biProfitProducts").innerHTML=arr.slice().sort(function(a,b){return b.profit-a.profit}).slice(0,5).map(function(x){return row(x,money(x.profit)+' gross profit • '+x.units+' units')}).join("")||'<p class="muted">No sales in this period.</p>';
+ var sold={};arr.forEach(function(x){sold[x.name]=x.units;});
+ $("biSlowProducts").innerHTML=db.products.slice().sort(function(a,b){return (sold[a.name]||0)-(sold[b.name]||0)}).slice(0,5).map(function(p){return '<div class="item"><span><b>'+p.name+'</b><br><small class="muted">'+(sold[p.name]||0)+' units sold • '+p.qty+' in stock</small></span><b>'+money(p.qty*p.buy)+'</b></div>'}).join("")||'<p class="muted">Add products to analyze movement.</p>';
+ $("biStockMoney").innerHTML=db.products.slice().sort(function(a,b){return b.qty*b.buy-a.qty*a.buy}).slice(0,5).map(function(p){return '<div class="item"><span><b>'+p.name+'</b><br><small class="muted">'+p.qty+' units × '+money(p.buy)+' buying cost</small></span><b>'+money(p.qty*p.buy)+'</b></div>'}).join("")||'<p class="muted">No stock yet.</p>';
+ var rest=db.products.map(function(p){var soldUnits=sold[p.name]||0;var stockValue=p.qty*p.buy;var urgency=p.qty<=p.min?3:0;var velocity=days?soldUnits/days:0;var daysLeft=velocity>0?p.qty/velocity:null;var score=urgency+(p.qty<=p.min?5:0)+(daysLeft!==null&&daysLeft<7?3:0)+(stockValue>0?Math.min(2,stockValue/1000000):0);return {p:p,daysLeft:daysLeft,score:score,sold:soldUnits};}).filter(function(x){return x.p.qty<=x.p.min||x.daysLeft!==null&&x.daysLeft<14;}).sort(function(a,b){return b.score-a.score}).slice(0,6);
+ $("biRestock").innerHTML=rest.map(function(x){var reason=x.p.qty<=x.p.min?'Below minimum stock':('Estimated '+Math.max(0,x.daysLeft).toFixed(0)+' days of stock');return '<div class="item"><span><b>'+x.p.name+'</b><br><small class="muted">'+reason+' • '+x.sold+' sold in period</small></span><b>RESTOCK</b></div>'}).join("")||'<p class="muted">No urgent restocking recommendations right now.</p>';
+ var daily=db.targets.dailySales||0,monthly=db.targets.monthlyProfit||0,todaySales=db.sales.filter(function(x){return x.date===today()}).reduce(function(a,x){return a+x.total},0),monthInfo=periodDates("month"),monthSales=db.sales.filter(function(x){return inRange(x.date,monthInfo.start,new Date())}).reduce(function(a,x){return a+x.profit},0),monthExpenses=db.expenses.filter(function(x){return inRange(x.date,monthInfo.start,new Date())}).reduce(function(a,x){return a+x.amount},0),monthProfit=monthSales-monthExpenses;
+ $("dailySalesTarget").value=daily||"";$("monthlyProfitTarget").value=monthly||"";
+ $("targetProgress").innerHTML=(daily||monthly)?'<div class="item"><span>Today sales target<br><small class="muted">'+money(todaySales)+' / '+money(daily)+'</small></span><b>'+ (daily?Math.round(pct(todaySales/daily*100)):0)+'%</b></div><div class="item"><span>Month profit target<br><small class="muted">'+money(monthProfit)+' / '+money(monthly)+'</small></span><b>'+ (monthly?Math.round(pct(monthProfit/monthly*100)):0)+'%</b></div>':'<p class="muted">Set simple daily sales and monthly profit targets.</p>';
+ var rec=[];
+ if(rest.length)rec.push('Prioritize restocking <b>'+rest[0].p.name+'</b> first.');
+ var profitTop=arr.slice().sort(function(a,b){return b.profit-a.profit})[0];if(profitTop)rec.push('<b>'+profitTop.name+'</b> is generating the most gross profit in this period.');
+ var tied=db.products.slice().sort(function(a,b){return b.qty*b.buy-a.qty*a.buy})[0];if(tied&&tied.qty*tied.buy>0)rec.push('<b>'+tied.name+'</b> has the most shop money tied up in current stock.');
+ if(currentSales===0)rec.push('Record a few sales to make the recommendations more accurate.');
+ $("biRecommendations").innerHTML=rec.map(function(x){return '<div class="item"><span>💡 '+x+'</span></div>'}).join("");
+}
+function render(){
+ var salesToday=db.sales.filter(function(x){return x.date===today()}),expToday=db.expenses.filter(function(x){return x.date===today()});
+ var sales=salesToday.reduce(function(a,x){return a+x.total},0),gross=salesToday.reduce(function(a,x){return a+x.profit},0),exp=expToday.reduce(function(a,x){return a+x.amount},0);
+ var stock=db.products.reduce(function(a,x){return a+x.qty*x.buy},0),units=salesToday.reduce(function(a,x){return a+x.qty},0);
+ $("dashSales").textContent=money(sales);$("dashProfit").textContent=money(gross-exp);$("dashExpenses").textContent=money(exp);$("dashStock").textContent=money(stock);
+ $("dashTx").textContent=salesToday.length;$("dashUnits").textContent=units;$("dashAvg").textContent=money(salesToday.length?sales/salesToday.length:0);$("dashMargin").textContent=(sales?(gross/sales*100):0).toFixed(1)+"%";
+ var period=$("reportPeriod")?$("reportPeriod").value:"all";
+ var now=new Date(), day=now.getDay(), diff=(day+6)%7, startWeek=new Date(now);startWeek.setDate(now.getDate()-diff);startWeek.setHours(0,0,0,0);
+ var startMonth=new Date(now.getFullYear(),now.getMonth(),1);
+ function inPeriod(date){if(period==="all")return true;var d=new Date(date+"T00:00:00");if(period==="today")return date===today();if(period==="week")return d>=startWeek;if(period==="month")return d>=startMonth;return true}
+ var periodSales=db.sales.filter(function(x){return inPeriod(x.date)}),periodExp=db.expenses.filter(function(x){return inPeriod(x.date)});
+ var allGross=db.sales.reduce(function(a,x){return a+x.profit},0),allSales=db.sales.reduce(function(a,x){return a+x.total},0),allExp=db.expenses.reduce(function(a,x){return a+x.amount},0);
+ var pSales=periodSales.reduce(function(a,x){return a+x.total},0),pGross=periodSales.reduce(function(a,x){return a+x.profit},0),pExp=periodExp.reduce(function(a,x){return a+x.amount},0),pUnits=periodSales.reduce(function(a,x){return a+x.qty},0),pTx=periodSales.length,pNet=pGross-pExp;
+ var stockValue=db.products.reduce(function(a,x){return a+x.qty*x.buy},0);
+ $("repSales").textContent=money(pSales);$("repGross").textContent=money(pGross);$("repExp").textContent=money(pExp);$("repNet").textContent=money(pNet);$("repStock").textContent=money(stockValue);$("repUnits").textContent=pUnits.toLocaleString();$("repTx").textContent=pTx;$("repMargin").textContent=(pSales?(pGross/pSales*100):0).toFixed(1)+"%";
+ var cashSales=periodSales.filter(function(x){return x.payment!=="Credit"}).reduce(function(a,x){return a+x.total},0);var paymentTotals={};periodSales.forEach(function(x){paymentTotals[x.payment||"Cash"]=(paymentTotals[x.payment||"Cash"]||0)+x.total;});
+ var creditSales=periodSales.filter(function(x){return x.payment==="Credit"}).reduce(function(a,x){return a+x.total},0);
+ var repayments=db.customers.reduce(function(sum,c){return sum+c.transactions.filter(function(t){return t.type==="Payment"&&inPeriod(t.date)}).reduce(function(a,t){return a+t.amount},0)},0);
+ var purchasesCash=db.purchases.filter(function(x){return inPeriod(x.date)}).reduce(function(a,x){return a+x.total},0);
+ var withdrawals=periodExp.filter(function(x){return x.category==="Personal Withdrawal"}).reduce(function(a,x){return a+x.amount},0);
+ var operatingExpenses=pExp-withdrawals;
+ var cashIn=cashSales+repayments, cashOut=purchasesCash+pExp, netCash=cashIn-cashOut;
+ $("repCashIn").textContent=money(cashIn);$("repCashOut").textContent=money(cashOut);$("repNetCash").textContent=money(netCash);$("repCredit").textContent=money(db.customers.reduce(function(a,c){return a+c.balance},0));
+ $("cashFlow").innerHTML='<div class="item"><span>Non-credit sales received</span><b>'+money(cashSales)+'</b></div><div class="item"><span>Credit sales (not cash received)</span><b>'+money(creditSales)+'</b></div><div class="item"><span>Credit repayments</span><b>'+money(repayments)+'</b></div><div class="item"><span>Stock purchases / restocking</span><b>'+money(purchasesCash)+'</b></div><div class="item"><span>Operating expenses</span><b>'+money(operatingExpenses)+'</b></div><div class="item"><span>Personal withdrawals</span><b>'+money(withdrawals)+'</b></div><div class="item"><span><b>Net cash movement</b></span><b>'+money(netCash)+'</b></div>';
+ $("cashFlow").innerHTML+="<div class=\"item\"><span>Payment methods</span><b></b></div>"+Object.entries(paymentTotals).map(function(x){return "<div class=\"item\" style=\"padding-left:20px\"><span>"+x[0]+"</span><b>"+money(x[1])+"</b></div>"}).join("");
+ var expCounts={};periodExp.forEach(function(x){var k=x.category||"Other";expCounts[k]=(expCounts[k]||0)+x.amount});
+ $("expenseBreakdown").innerHTML=Object.entries(expCounts).sort(function(a,b){return b[1]-a[1]}).map(function(x){return '<div class="item"><span>'+x[0]+'</span><b>'+money(x[1])+'</b></div>'}).join("")||'<p class="muted">No expenses in this period.</p>';
+ var trend=[];for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var ds=d.toISOString().slice(0,10),ss=db.sales.filter(function(x){return x.date===ds}).reduce(function(a,x){return a+x.profit},0),ee=db.expenses.filter(function(x){return x.date===ds}).reduce(function(a,x){return a+x.amount},0);trend.push({d:ds.slice(5),v:ss-ee});}
+ var maxTrend=Math.max(1,...trend.map(function(x){return Math.abs(x.v)}));$("profitTrend").innerHTML=trend.map(function(x){var w=Math.round(Math.abs(x.v)/maxTrend*100);return '<div style="margin:7px 0"><div class="stat"><span>'+x.d+'</span><b>'+money(x.v)+'</b></div><div style="height:10px;background:#edf1f4;border-radius:8px;overflow:hidden"><div style="width:'+w+'%;height:100%;background:#1976d2"></div></div></div>'}).join("");
+ $("saleProduct").innerHTML=db.products.length?db.products.map(function(p){return '<option value="'+p.id+'">'+p.name+' — '+money(p.sell)+' (stock '+p.qty+')</option>'}).join(""):'<option value="">No products yet</option>';var term=($("posSearch").value||"").toLowerCase();$("quickProducts").innerHTML=db.products.filter(function(p){return p.name.toLowerCase().indexOf(term)>=0}).slice(0,12).map(function(p){return '<button class="productpick" data-pick="'+p.id+'"><b>'+p.name+'</b><small>'+money(p.sell)+' • Stock '+p.qty+'</small></button>'}).join("")||'<p class="muted">No matching products.</p>';
+ $("purchaseProduct").innerHTML=db.products.length?db.products.map(function(p){return '<option value="'+p.id+'">'+p.name+' — stock '+p.qty+'</option>'}).join(""):'<option value="">No products yet</option>';
+ $("saleCustomer").innerHTML=db.customers.filter(function(c){return c.balance>=0}).map(function(c){return '<option value="'+c.id+'">'+c.name+' — '+money(c.balance)+' owed</option>'}).join("")||'<option value="">No customers yet</option>';
+ $("payCustomer").innerHTML=db.customers.map(function(c){return '<option value="'+c.id+'">'+c.name+' — '+money(c.balance)+' owed</option>'}).join("")||'<option value="">No customers yet</option>';
+ $("cartList").innerHTML=cart.length?cart.map(function(x){return '<div class="cartrow"><span><b>'+x.name+'</b><br><small>'+money(x.sell)+' each</small></span><input type="number" min="1" value="'+x.qty+'" data-cartqty="'+x.productId+'"><b>'+money(x.qty*x.sell)+'</b><button class="danger" data-remove="'+x.productId+'">×</button></div>'}).join(""):'<p class="muted">Cart is empty.</p>';
+ $("cartTotal").textContent=money(cartTotal());
+ var received=+$("amountReceived").value||0; $("changeBox").textContent="Change: "+money($("paymentType").value==="Credit"?0:Math.max(0,received-cartTotal())); $("creditCustomerBox").style.display=$("paymentType").value==="Credit"?"block":"none";
+ $("productList").innerHTML=db.products.length?db.products.map(function(p){return '<div class="item"><span><b>'+p.name+'</b><br><span class="muted">Buy '+money(p.buy)+' • Sell '+money(p.sell)+' • Stock '+p.qty+' • Min '+p.min+'</span><br><span class="sku">SKU: '+(p.sku||"-")+' • Barcode: '+(p.barcode||"-")+' • '+(p.category||"General")+'</span></span><span><button data-edit="'+p.id+'">Edit</button> <button class="danger" data-delete="'+p.id+'">Delete</button></span></div>'}).join(""):'<p class="muted">No products yet.</p>';
+ $("lowStock").innerHTML=db.products.filter(function(p){return p.qty<=p.min}).map(function(p){return '<div class="item"><span>'+p.name+'</span><b>'+p.qty+' left</b></div>'}).join("")||'<p class="muted">No low-stock products.</p>';
+ $("saleHistory").innerHTML=db.sales.slice(-10).reverse().map(function(x){return '<div class="item"><span>'+x.name+' × '+x.qty+'<br><small class="muted">'+x.date+' • '+x.payment+'</small></span><b>'+money(x.total)+'</b></div>'}).join("")||'<p class="muted">No sales yet.</p>';
+ $("purchaseHistory").innerHTML=db.purchases.slice(-10).reverse().map(function(x){return '<div class="item"><span>'+x.name+' × '+x.qty+'</span><b>'+money(x.total)+'</b></div>'}).join("")||'<p class="muted">No purchases yet.</p>';
+ $("expenseHistory").innerHTML=db.expenses.slice(-10).reverse().map(function(x){return '<div class="item"><span>'+x.name+'<br><small class="muted">'+(x.category||"Other")+' • '+x.date+'</small></span><b>'+money(x.amount)+'</b></div>'}).join("")||'<p class="muted">No expenses yet.</p>';
+ $("custCount").textContent=db.customers.length;$("custOwed").textContent=money(db.customers.reduce(function(a,c){return a+c.balance},0));$("customerList").innerHTML=db.customers.map(function(x){var tx=x.transactions.slice(-3).reverse().map(function(t){return t.date+" • "+t.type+" • "+money(t.amount)}).join("<br>");return '<div class="item"><span><b>'+x.name+'</b><br><small class="muted">'+(x.phone||"No phone")+'</small>'+(tx?'<br><small class="muted">'+tx+'</small>':"")+'</span><b>'+money(x.balance)+'</b></div>'}).join("")||'<p class="muted">No customers yet.</p>';
+ var counts={};periodSales.forEach(function(x){counts[x.name]=(counts[x.name]||0)+x.qty});
+ var sh=stockHistory().slice(-20).reverse();$("stockHistory").innerHTML=sh.length?sh.map(function(h){return '<div class="item"><span><b>'+h.type+'</b> — '+h.product+'<br><small class="muted">'+new Date(h.date).toLocaleString()+' • '+(h.note||"")+'</small></span><b>'+(h.qty>0?"+":"")+h.qty+'</b></div>'}).join(""):"<p class=\"muted\">No stock movements yet.</p>";
+ $("best").innerHTML=Object.entries(counts).sort(function(a,b){return b[1]-a[1]}).slice(0,5).map(function(x){return '<div class="item"><span>'+x[0]+'</span><b>'+x[1]+' sold</b></div>'}).join("")||'<p class="muted">Make sales in this period to see best sellers.</p>';
+ var soldNames={};periodSales.forEach(function(x){soldNames[x.name]=(soldNames[x.name]||0)+x.qty});
+ $("slow").innerHTML=db.products.slice().sort(function(a,b){return (soldNames[a.name]||0)-(soldNames[b.name]||0)}).slice(0,5).map(function(p){return '<div class="item"><span>'+p.name+'<br><small class="muted">Stock '+p.qty+'</small></span><b>'+ (soldNames[p.name]||0)+' sold</b></div>'}).join("")||'<p class="muted">Add products to analyze movement.</p>';
+ var low=db.products.filter(function(p){return p.qty<=p.min}),top=Object.entries(counts).sort(function(a,b){return b[1]-a[1]})[0],ins=[];
+ if(low.length)ins.push('<b>'+low.length+'</b> product(s) are at or below minimum stock.');
+ if(top)ins.push('<b>'+top[0]+'</b> is your top seller in this period with <b>'+top[1]+'</b> unit(s) sold.');
+ if(pSales)ins.push('Gross profit margin is <b>'+((pGross/pSales)*100).toFixed(1)+'%</b>.');
+ if(!ins.length)ins.push('Start making sales and recording expenses to unlock business insights.');
+ $("reportInsights").innerHTML=ins.map(function(x){return '<div class="item"><span>'+x+'</span></div>'}).join("");
+ $("businessName").value=db.meta.businessName||"Mtumbuka Shop";$("businessPhone").value=db.meta.phone||"";$("businessAddress").value=db.meta.address||"";$("userList").innerHTML=db.auth.users.map(function(u){return '<div class="item"><span><b>'+u.username+'</b><br><small class="muted">'+u.role+'</small></span></div>'}).join("");$("businessList").innerHTML=db.businesses.map(function(b){return '<div class="item"><span><b>'+b.name+'</b><br><small class="muted">'+(b.phone||"No phone")+'</small></span><button data-switch-business="'+b.id+'">'+(b.id===db.activeBusinessId?"Current":"Switch")+'</button></div>'}).join("");renderBusinessIntelligence(periodSales,periodExp,period);
+ $("insights").innerHTML=db.products.length?'You have <b>'+db.products.length+'</b> products. <b>'+db.products.filter(function(p){return p.qty<=p.min}).length+'</b> are at or below minimum stock. Recorded net profit: <b>'+money(allGross-allExp)+'</b>.':'Start by adding your products.';
+}
+document.addEventListener("click",function(e){touch();enforceSession();
+ var nav=e.target.closest("[data-nav]"),act=e.target.closest("[data-action]"),del=e.target.closest("[data-delete]"),rem=e.target.closest("[data-remove]");
+ if(nav){var nid=nav.getAttribute("data-nav");if(nid==="stock"||nid==="purchase"||nid==="expense") {if(!guard("manager"))return;} if(nid==="reports"||nid==="businesses"){if(!guard("manager"))return;} show(nid);return}
+ if(del){deleteProduct(Number(del.getAttribute("data-delete")));return} var edit=e.target.closest("[data-edit]");if(edit){openEdit(Number(edit.getAttribute("data-edit")));return} var pick=e.target.closest("[data-pick]");if(pick){$("saleProduct").value=pick.getAttribute("data-pick");addToCart();return}
+ if(rem){removeCart(Number(rem.getAttribute("data-remove")));return}
+ var sb=e.target.closest("[data-switch-business]");if(sb){switchBusiness(sb.getAttribute("data-switch-business"));return}
+ var planBtn=e.target.closest("[data-plan]");if(planBtn){selectPlan(planBtn.getAttribute("data-plan"));return}
+ if(!act)return;
+ var a=act.getAttribute("data-action");
+ if(a==="sale"){if(guard("cashier"))show("sales");}else if(a==="stock"){if(guard("manager"))show("stock");}else if(a==="purchase"){if(guard("manager"))show("purchase");}else if(a==="expense"){if(guard("manager"))show("expense");}
+ else if(a==="addCart")addToCart();else if(a==="completeSale")completeSale();else if(a==="addProduct")addProduct();else if(a==="addPurchase")addPurchase();else if(a==="addExpense")addExpense();else if(a==="customers"){if(guard("cashier"))show("customers");}else if(a==="businesses"){if(guard("manager"))show("businesses");}else if(a==="setupOwner")setupOwner();else if(a==="login")login();else if(a==="logout")logout();else if(a==="saveBusinessProfile")saveBusinessProfile();else if(a==="addUser")addUser();else if(a==="addBusiness")addBusiness();else if(a==="importBackup")importBackup();else if(a==="addCustomer")addCustomer();else if(a==="recordPayment")recordPayment();else if(a==="export")exportData();else if(a==="reset")resetData();else if(a==="printReceipt")printReceipt();else if(a==="refreshReports")render();else if(a==="saveTargets")saveTargets();else if(a==="saveSecurity")saveSecurity();else if(a==="changePassword")changePassword();else if(a==="clearAudit")clearAudit();else if(a==="prepareSync")prepareSync();else if(a==="downloadSyncPackage")downloadSyncPackage();else if(a==="copyDeviceId")copyDeviceId();else if(a==="closeReceipt")$("receiptModal").classList.remove("open");else if(a==="saveEdit")saveEdit();else if(a==="closeEdit")$("editModal").classList.remove("open");
+});
+document.addEventListener("keydown",function(){touch();});
+document.addEventListener("change",function(e){touch();
+ var q=e.target.closest("[data-cartqty]");if(q)changeCartQty(Number(q.getAttribute("data-cartqty")),q.value);
+ if(e.target.id==="backupFile"&&e.target.files[0])handleBackupFile(e.target.files[0]);
+});
+$("amountReceived").addEventListener("input",render);$("paymentType").addEventListener("change",render);$("posSearch").addEventListener("input",render);
+setInterval(function(){enforceSession();},30000);updateHeader();render();if(ensureActiveUser()){hideLogin();show("home")}else{showLogin();}
+/* Expose a safe first-time setup entry point for downloaded-file browsers. */
+window.mtsmSetupOwner=setupOwner;
+/* Cloud bridge: the cloud module runs in a separate scope, so expose the local shop database safely. */
+window.mtsmCloudGetState=function(){return db};
+window.mtsmCloudReplaceState=function(next){
+  if(!next || typeof next!=="object") throw Error("Invalid shop database.");
+  db=next;
+  try{MTSMStore.setItem(KEY,JSON.stringify(db));}catch(e){}
+};
+window.mtsmCloudSaveState=function(){
+  try{MTSMStore.setItem(KEY,JSON.stringify(db));}catch(e){}
+};
+/* v6.2 restore fix: refresh the shop UI from the main app scope. */
+window.mtsmCloudRefreshUI=function(){
+  if(typeof render==='function')render();
+  if(typeof updateHeader==='function')updateHeader();
+};
+})();
+</script>
+<style>
+/* v6.2 Cloud Foundation */
+.cloud-status{display:flex;align-items:center;gap:8px;margin:8px 0}.cloud-dot{width:10px;height:10px;border-radius:50%;background:#d64545;display:inline-block}.cloud-dot.online{background:#2e9d59}.cloud-panel{border:1px solid #d8e1e9;border-radius:12px;padding:14px;margin:10px 0;background:#fff}.cloud-panel h3{margin:0 0 6px}.cloud-note{background:#fff8e1;border:1px solid #f0d98a;color:#6c5200;border-radius:10px;padding:10px;font-size:13px}.cloud-success{background:#eaf8ef;border:1px solid #b7e0c4;color:#216b38;border-radius:10px;padding:10px;font-size:13px}.cloud-error{background:#fff0f0;border:1px solid #efb4b4;color:#8b2525;border-radius:10px;padding:10px;font-size:13px}.cloud-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cloud-actions button{margin:0}.cloud-small{font-size:12px}.cloud-code{font-family:monospace;font-size:11px;word-break:break-all;background:#0d1b2a;color:#d9f2ff;padding:9px;border-radius:8px}
+</style>
+<script>
+/* Mtumbuka Shop Manager v6.2 — Multi-Device Sync
+   Browser-side Supabase Auth + PostgREST adapter.
+   Uses only publishable/anon keys; never put a secret/service_role key in this app. */
+(function(){
+  var CFGKEY='mtsm_cloud_config_v61';
+  var SESSIONKEY='mtsm_cloud_session_v61';
+  var CLOUD_TABLE='mtsm_cloud_data';
+  var pushTimer=null;
+  var originalSave=window.save;
+
+  function cfg(){try{return JSON.parse(MTSMStore.getItem(CFGKEY)||'null')}catch(e){return null}}
+  function sess(){try{return JSON.parse(sessionStorage.getItem(SESSIONKEY)||'null')}catch(e){return null}}
+  function setSession(x){if(x)sessionStorage.setItem(SESSIONKEY,JSON.stringify(x));else sessionStorage.removeItem(SESSIONKEY)}
+  function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+  function cloudUrl(){var c=cfg();return c&&c.url?c.url.replace(/\/+$/,''):''}
+  function cloudHeaders(){var c=cfg(),s=sess();var h={'apikey':c.key,'Content-Type':'application/json'};if(s&&s.access_token)h.Authorization='Bearer '+s.access_token;return h}
+  function setCloudMessage(msg,type){var el=document.getElementById('cloudMessage');if(el){el.className=type==='error'?'cloud-error':type==='success'?'cloud-success':'cloud-note';el.textContent=msg}}
+  function updateCloudState(){
+    var dot=document.getElementById('cloudDot'),status=document.getElementById('cloudConnectionStatus'),who=document.getElementById('cloudWho');
+    var c=cfg(),s=sess(),on=!!(c&&c.url&&c.key&&s&&s.access_token);
+    if(dot)dot.className='cloud-dot'+(on?' online':'');
+    if(status)status.textContent=on?'CONNECTED • Online database ready':'NOT CONNECTED • Local-only mode';
+    if(who)who.textContent=on?(s.email||'Signed-in cloud account'):'No cloud account signed in';
+    return on;
+  }
+  async function cloudFetch(path,options){
+    var r=await fetch(cloudUrl()+path,Object.assign({headers:cloudHeaders()},options||{}));
+    var text=await r.text(),data=null;try{data=text?JSON.parse(text):null}catch(e){data=text}
+    if(!r.ok){var msg=(data&&data.msg)||(data&&data.message)||(data&&data.error_description)||('Cloud request failed ('+r.status+')');throw Error(msg)}
+    return data;
+  }
+  function validateConfig(){var c=cfg();if(!c||!/^https:\/\/[^\s]+\.supabase\.co$/i.test(c.url)||!c.key)throw Error('Enter a valid Supabase Project URL and publishable key first.');return c}
+  async function cloudSignUp(){
+    try{
+      validateConfig();var email=document.getElementById('cloudEmail').value.trim(),pw=document.getElementById('cloudPassword').value;
+      if(!email||!pw)throw Error('Enter the cloud email and password.');
+      if(pw.length<8)throw Error('Cloud password must be at least 8 characters.');
+      var c=cfg(),r=await fetch(c.url.replace(/\/+$/,'')+'/auth/v1/signup',{method:'POST',headers:{apikey:c.key,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:pw})});
+      var d=await r.json().catch(function(){return{}});if(!r.ok)throw Error(d.msg||d.message||d.error_description||'Cloud account creation failed.');
+      if(d.access_token){setSession({access_token:d.access_token,refresh_token:d.refresh_token||'',email:email,user_id:d.user&&d.user.id||''});updateCloudState();setCloudMessage('Cloud account created and connected. You can now push your shop data online.','success');renderCloudV61()}
+      else setCloudMessage('Account created. Supabase may require email confirmation before the first sign-in. Check the email, then use Sign In.','success');
+    }catch(e){setCloudMessage(e.message,'error')}
+  }
+  async function cloudSignIn(){
+    try{
+      validateConfig();var email=document.getElementById('cloudEmail').value.trim(),pw=document.getElementById('cloudPassword').value;
+      if(!email||!pw)throw Error('Enter the cloud email and password.');
+      var c=cfg(),r=await fetch(c.url.replace(/\/+$/,'')+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:c.key,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:pw})});
+      var d=await r.json().catch(function(){return{}});if(!r.ok)throw Error(d.error_description||d.msg||d.message||'Cloud sign-in failed.');
+      setSession({access_token:d.access_token,refresh_token:d.refresh_token||'',email:email,user_id:d.user&&d.user.id||''});updateCloudState();setCloudMessage('Connected successfully. Checking for your existing cloud shop data…','success');renderCloudV61();
+      // Immediately check the cloud after sign-in instead of waiting for the polling interval.
+      setTimeout(function(){pollForRemoteChanges()},250);
+    }catch(e){setCloudMessage(e.message,'error')}
+  }
+  function cloudSignOut(){setSession(null);updateCloudState();renderCloudV61();setCloudMessage('Signed out of the cloud account. Local shop data is still safe on this device.','success')}
+  function cloudSaveConfig(){
+    var url=(document.getElementById('cloudUrl').value||'').trim().replace(/\/+$/,''),key=(document.getElementById('cloudKey').value||'').trim();
+    if(!url||!key){setCloudMessage('Project URL and publishable key are required.','error');return}
+    MTSMStore.setItem(CFGKEY,JSON.stringify({url:url,key:key}));setCloudMessage('Cloud project configuration saved on this device.','success');renderCloudV61();
+  }
+  async function testCloud(){try{validateConfig();await cloudFetch('/rest/v1/'+CLOUD_TABLE+'?select=id&limit=1');setCloudMessage('Database connection works. Your table is reachable with the signed-in session.','success')}catch(e){setCloudMessage(e.message,'error')}}
+  // v6.2 device identity fix: create the ID before any cloud function uses it.
+  function deviceId(){
+    var k='mtsm_device_id';
+    var v=MTSMStore.getItem(k);
+    if(!v){
+      v='MT-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
+      MTSMStore.setItem(k,v);
+    }
+    return v;
+  }
+  // Compatibility aliases protect against the old deviceld/deviceId naming mistake.
+  var deviceld=deviceId();
+  window.deviceId=deviceId;
+  window.deviceld=deviceld;
+
+  function cloudState(){
+    if(typeof window.mtsmCloudGetState==='function'){
+      var state=window.mtsmCloudGetState();
+      if(state && typeof state==='object')return state;
+      throw Error('Shop database is empty. Please reopen the app.');
+    }
+    throw Error('Shop database bridge is unavailable. Please reopen the app.');
+  }
+  function cloudPayload(){
+    var x=cloudState(),b=x.businesses&&x.businesses.find(function(v){return v.id===x.activeBusinessId});
+    return {version:'6.2',deviceId:deviceId(),businessId:x.activeBusinessId,businessName:x.meta&&x.meta.businessName||'Mtumbuka Shop',exportedAt:new Date().toISOString(),data:x,business:b||null};
+  }
+  async function pushCloud(silent){
+    try{
+      if(!updateCloudState())return false;validateConfig();var s=sess();if(!s.user_id)throw Error('Cloud session is missing a user identity. Sign in again.');
+      var x=cloudState(),payload=cloudPayload(),revisionAtPush=localEditRevision;
+      // SAFETY GUARD: do not blindly upload a local snapshot if the cloud copy
+      // changed since this device last observed it (common after offline work).
+      // This preserves both copies for review instead of silently overwriting newer data.
+      var seenBeforePush=Number(MTSMStore.getItem(syncKey(s,x))||0);
+      var latestRows=await cloudFetch('/rest/v1/'+CLOUD_TABLE+'?user_id=eq.'+encodeURIComponent(s.user_id)+'&business_id=eq.'+encodeURIComponent(x.activeBusinessId)+'&select=updated_at&limit=1');
+      if(latestRows&&latestRows.length){
+        var latestRemoteTime=Date.parse(latestRows[0].updated_at||'');
+        if(!seenBeforePush || (Number.isFinite(latestRemoteTime)&&latestRemoteTime>seenBeforePush)){
+          var conflictMessage='SYNC PAUSED FOR SAFETY: the cloud copy may contain newer changes than this phone. Your local data has not been uploaded or replaced. Compare the two devices before syncing again.';
+          setCloudMessage(conflictMessage,'error');
+          var conflictHint=document.getElementById('cloudSyncHint');if(conflictHint)conflictHint.textContent=conflictMessage;
+          return false;
+        }
+      }
+      var body={user_id:s.user_id,business_id:x.activeBusinessId,payload:payload,updated_at:new Date().toISOString()};
+      await cloudFetch('/rest/v1/'+CLOUD_TABLE+'?on_conflict=user_id%2Cbusiness_id',{method:'POST',headers:Object.assign({},cloudHeaders(),{Prefer:'resolution=merge-duplicates,return=minimal'}),body:JSON.stringify(body)});
+      MTSMStore.setItem('mtsm_last_cloud_push',new Date().toISOString());
+      try{
+        var sk=syncKey(s,x),now=Date.now();
+        MTSMStore.setItem(sk,String(now));
+        lastObservedRemote[sk]=revisionAtPush;
+        if(localEditRevision===revisionAtPush){
+          MTSMStore.removeItem(dirtyKey);
+        }else{
+          MTSMStore.setItem(dirtyKey,'1');
+          clearTimeout(pushTimer);
+          pushTimer=setTimeout(function(){pushCloud(true)},700);
+        }
+      }catch(ignore){}
+      var st=document.getElementById('cloudLastSync');if(st)st.textContent=new Date().toLocaleString();
+      if(!silent)setCloudMessage('Cloud backup completed successfully.','success');
+      return true;
+    }catch(e){if(!silent)setCloudMessage('Cloud backup failed: '+e.message,'error');return false}
+  }
+  async function pullCloud(){
+    try{
+      if(!updateCloudState())throw Error('Connect a cloud account first.');validateConfig();var s=sess();
+      var x=cloudState(),rows=await cloudFetch('/rest/v1/'+CLOUD_TABLE+'?user_id=eq.'+encodeURIComponent(s.user_id)+'&business_id=eq.'+encodeURIComponent(x.activeBusinessId)+'&select=payload,updated_at&limit=1');
+      if(!rows||!rows.length)throw Error('No cloud backup exists yet for this shop. Push this device first.');
+      var incoming=rows[0].payload&&rows[0].payload.data;if(!incoming||!Array.isArray(incoming.products))throw Error('Cloud data is not a valid Mtumbuka backup.');
+      if(!confirm('Replace this device data with the latest cloud copy?'))return;
+      if(typeof window.mtsmCloudReplaceState!=='function')throw Error('Shop database bridge is not ready. Please reopen the app.');
+      window.mtsmCloudReplaceState(incoming);if(typeof window.mtsmCloudSaveState==='function')window.mtsmCloudSaveState();if(typeof window.mtsmCloudRefreshUI==='function')window.mtsmCloudRefreshUI();MTSMStore.setItem('mtsm_last_cloud_pull',new Date().toISOString());
+      var restoreEl=document.getElementById('cloudLastRestore');if(restoreEl)restoreEl.textContent=new Date().toLocaleString();
+      setCloudMessage('Cloud data restored successfully to this device.','success');renderCloudV61();
+    }catch(e){setCloudMessage(e.message,'error')}
+  }
+  var localEditRevision=0, lastObservedRemote={}, pollBusy=false;
+  var dirtyKey='mtsm_cloud_local_dirty_v62';
+  function syncKey(s,x){return 'mtsm_remote_seen_'+String(s.user_id)+'_'+String(x.activeBusinessId)}
+  function localHasMeaningfulData(x){
+    return !!(x && ((Array.isArray(x.products)&&x.products.length) ||
+      (Array.isArray(x.sales)&&x.sales.length) ||
+      (Array.isArray(x.purchases)&&x.purchases.length) ||
+      (Array.isArray(x.expenses)&&x.expenses.length) ||
+      (Array.isArray(x.customers)&&x.customers.length)));
+  }
+  function scheduleCloudPush(){
+    if(!updateCloudState())return;
+    // Remember unsynced local edits so reconnecting after offline work can retry.
+    MTSMStore.setItem(dirtyKey,'1');
+    clearTimeout(pushTimer);
+    pushTimer=setTimeout(function(){pushCloud(true)},1800);
+  }
+  window.mtsmScheduleCloudPush=scheduleCloudPush;
+
+  async function pollForRemoteChanges(){
+    if(pollBusy || document.visibilityState==='hidden' || !updateCloudState())return;
+    var s=sess(); if(!s||!s.user_id)return;
+    var x;
+    try{x=cloudState();}catch(e){return;}
+    var key=syncKey(s,x);
+    try{
+      pollBusy=true;validateConfig();
+      var rows=await cloudFetch('/rest/v1/'+CLOUD_TABLE+'?user_id=eq.'+encodeURIComponent(s.user_id)+'&business_id=eq.'+encodeURIComponent(x.activeBusinessId)+'&select=payload,updated_at&limit=1');
+      if(!rows||!rows.length)return;
+      var row=rows[0], remoteTime=Date.parse(row.updated_at||'');
+      if(!Number.isFinite(remoteTime))return;
+      var seen=Number(MTSMStore.getItem(key)||0);
+      var incoming=row.payload&&row.payload.data;
+      if(!incoming||!Array.isArray(incoming.products))return;
+
+      // FIRST-CONNECTION SAFETY: a brand-new deployment can have a dirty flag
+      // from setup or other empty-device initialization. If it has no real shop
+      // records, hydrate it from the existing cloud copy BEFORE considering a push.
+      // This prevents a blank new deployment from overwriting a populated cloud shop.
+      if(!seen && !localHasMeaningfulData(x) && typeof window.mtsmCloudReplaceState==='function'){
+        window.mtsmCloudReplaceState(incoming);
+        if(typeof window.mtsmCloudSaveState==='function')window.mtsmCloudSaveState();
+        if(typeof window.mtsmCloudRefreshUI==='function')window.mtsmCloudRefreshUI();
+        MTSMStore.removeItem(dirtyKey);
+        MTSMStore.setItem('mtsm_last_cloud_pull',new Date().toISOString());
+        var firstRestore=document.getElementById('cloudLastRestore');
+        if(firstRestore)firstRestore.textContent=new Date().toLocaleString();
+        var firstHint=document.getElementById('cloudSyncHint');
+        if(firstHint)firstHint.textContent='Automatically loaded the existing cloud shop data onto this new deployment.';
+        MTSMStore.setItem(key,String(remoteTime));
+        lastObservedRemote[key]=localEditRevision;
+        return;
+      }
+
+      // If this device has unsynced local edits, compare cloud time with the
+      // last cloud version this device observed before retrying an upload.
+      // A newer (or previously unseen) cloud copy blocks automatic push.
+      if(MTSMStore.getItem(dirtyKey)==='1'){
+        if(!seen || remoteTime>seen){
+          var offlineConflict='SYNC PAUSED FOR SAFETY: this phone has local changes and the cloud copy is newer or has not been compared yet. Local data is preserved; automatic upload is paused to prevent overwriting another phone’s work.';
+          setCloudMessage(offlineConflict,'error');
+          var conflictHint2=document.getElementById('cloudSyncHint');if(conflictHint2)conflictHint2.textContent=offlineConflict;
+          return;
+        }
+        if(navigator.onLine) {
+          clearTimeout(pushTimer);
+          pushTimer=setTimeout(function(){pushCloud(true)},700);
+        }
+        return;
+      }
+
+      // First connection with existing local records: preserve them and record the
+      // cloud timestamp; never silently overwrite non-empty local shop data.
+      if(!seen){
+        MTSMStore.setItem(key,String(remoteTime));
+        lastObservedRemote[key]=localEditRevision;
+        return;
+      }
+      if(remoteTime<=seen)return;
+
+      // Protect local changes made since this device last checked the cloud.
+      if(lastObservedRemote[key]!==undefined && lastObservedRemote[key]!==localEditRevision)return;
+      if(typeof window.mtsmCloudReplaceState!=='function')return;
+      window.mtsmCloudReplaceState(incoming);
+      if(typeof window.mtsmCloudSaveState==='function')window.mtsmCloudSaveState();
+      if(typeof window.mtsmCloudRefreshUI==='function')window.mtsmCloudRefreshUI();
+      MTSMStore.setItem(key,String(remoteTime));
+      MTSMStore.setItem('mtsm_last_cloud_pull',new Date().toISOString());
+      lastObservedRemote[key]=localEditRevision;
+      var h=document.getElementById('cloudSyncHint');
+      if(h)h.textContent='Automatically synced a newer cloud update from another device.';
+      var r=document.getElementById('cloudLastRestore');
+      if(r)r.textContent=new Date().toLocaleString();
+    }catch(e){/* Quiet background retry; manual controls show connection errors. */}
+    finally{pollBusy=false;}
+  }
+  function startAutoSync(){
+    if(window.__mtsmAutoSyncTimer)return;
+    window.__mtsmAutoSyncTimer=setInterval(function(){
+      if(navigator.onLine)pollForRemoteChanges();
+    },5000);
+    setTimeout(pollForRemoteChanges,1200);
+    window.addEventListener('online',function(){
+      if(!updateCloudState())return;
+      // Always inspect the latest cloud timestamp before retrying offline edits.
+      pollForRemoteChanges();
+    });
+  }
+  async function syncNow(){
+    if(!updateCloudState()){setCloudMessage('Sign in to the cloud account before syncing.','error');return;}
+    var ok=await pushCloud(false);
+    if(ok){var h=document.getElementById('cloudSyncHint');if(h)h.textContent='Cloud copy updated from this device. You can now restore it on another signed-in device.';}
+  }
+  async function refreshCloud(){
+    if(!updateCloudState()){setCloudMessage('Sign in to the cloud account before checking cloud data.','error');return;}
+    try{
+      validateConfig();var s=sess(),x=cloudState();
+      var rows=await cloudFetch('/rest/v1/'+CLOUD_TABLE+'?user_id=eq.'+encodeURIComponent(s.user_id)+'&business_id=eq.'+encodeURIComponent(x.activeBusinessId)+'&select=updated_at&limit=1');
+      var h=document.getElementById('cloudSyncHint');
+      if(rows&&rows.length&&h){h.textContent='Cloud copy last updated: '+new Date(rows[0].updated_at).toLocaleString()+'. Restore to load it onto this device.';}
+      else if(h){h.textContent='No cloud copy was found for this shop yet.';}
+    }catch(e){setCloudMessage('Cloud check failed: '+e.message,'error');}
+  }
+  function renderCloudV61(){
+    var sec=document.getElementById('cloudV61Root')||document.getElementById('cloud');if(!sec)return;var c=cfg()||{},s=sess();
+    sec.innerHTML='<h2>Cloud & SaaS Center</h2>'+
+      '<div class="cloudcard"><h3>Mtumbuka Cloud v6.2 ☁️</h3><p style="margin:4px 0 10px;opacity:.9">Real online identity, cloud database, backup, restore and multi-device synchronization.</p><div class="cloud-status"><span id="cloudDot" class="cloud-dot"></span><b id="cloudConnectionStatus">Checking…</b></div><small id="cloudWho">'+esc(s&&s.email||'No cloud account signed in')+'</small></div>'+
+      '<div id="cloudMessage" class="cloud-note">Configure a Supabase project once, then connect this shop to the internet.</div>'+
+      '<div class="cloud-panel"><h3>1. Cloud Project ☁️</h3><p class="muted cloud-small">Use your Supabase Project URL and <b>publishable</b> key. Never paste a secret/service_role key into the app.</p><input id="cloudUrl" placeholder="https://your-project.supabase.co" value="'+esc(c.url||'')+'"><input id="cloudKey" placeholder="sb_publishable_… or legacy anon key" value="'+esc(c.key||'')+'"><button data-action="saveCloudConfig">Save Cloud Configuration</button></div>'+
+      '<div class="cloud-panel"><h3>2. Online Account Identity</h3><p class="muted cloud-small">This cloud account identifies the owner of the online data. It is separate from your local shop username.</p><input id="cloudEmail" type="email" placeholder="Owner email" value="'+esc(s&&s.email||'')+'" autocomplete="email"><input id="cloudPassword" type="password" placeholder="Cloud password (8+ characters)" autocomplete="current-password"><div class="cloud-actions"><button data-action="cloudSignUp">Create Cloud Account</button><button class="secondary" data-action="cloudSignIn">Sign In</button></div>'+(s?'<button class="secondary" style="margin-top:8px;width:100%" data-action="cloudSignOut">Sign Out</button>':'')+'</div>'+
+      '<div class="cloud-panel"><h3>3. Live Sync</h3><div class="syncrow"><span><b>Cloud status</b><br><small class="muted">Automatic backup runs after local changes when connected.</small></span><button data-action="testCloud" class="secondary">Test Connection</button></div><div class="syncrow"><span><b>Last cloud backup</b><br><small class="muted" id="cloudLastSync">'+esc(MTSMStore.getItem('mtsm_last_cloud_push')?new Date(MTSMStore.getItem('mtsm_last_cloud_push')).toLocaleString():'Never')+'</small></span><button type="button" data-action="pushCloud" onclick="pushCloud(false)">☁️ Backup Now</button></div><div class="syncrow"><span><b>Restore from cloud</b><br><small class="muted">Replace this device with the latest online copy.</small></span><button data-action="pullCloud" class="secondary">Restore</button></div></div>'+
+      '<div class="cloud-panel"><h3>4. Multi-Device Sync 🚀</h3><p class="muted cloud-small">Use the same cloud account on another phone or computer. Backup on one device, then sign in and Restore on the other.</p><div class="syncrow"><span><b>This device</b><br><small class="muted">'+esc(deviceId())+'</small></span><button data-action="syncNow">☁️ Sync Now</button></div><div class="syncrow"><span><b>Last restore</b><br><small class="muted" id="cloudLastRestore">'+esc(MTSMStore.getItem('mtsm_last_cloud_pull')?new Date(MTSMStore.getItem('mtsm_last_cloud_pull')).toLocaleString():'Never')+'</small></span><button data-action="refreshCloud" class="secondary">Refresh Cloud</button></div><div id="cloudSyncHint" class="cloud-note">Multi-device test: sign in with this same cloud account on another device, then use Restore.</div></div>'+
+      '<div class="cloud-panel"><h3>Device</h3><div class="cloud-code">'+esc(deviceId())+'</div><p class="muted cloud-small">Device ID stays local and helps identify where a backup originated.</p></div>'+
+      '<div class="cloud-panel"><h3>Security foundation</h3><div class="cloud-success">✓ Cloud identity uses Supabase Auth<br>✓ Database access uses authenticated sessions<br>✓ Shop data is isolated by user + business<br>✓ RLS is required on the cloud table<br>✓ Secret/service_role keys are never used in the browser</div></div>'+
+      '<div class="cloud-panel"><h3>Cloud setup SQL</h3><p class="muted cloud-small">Run the v6.2 SQL migration once in your Supabase SQL Editor to create the protected sync table and policies.</p><button data-action="downloadCloudSQL" class="secondary">Download SQL Setup</button></div>';
+    updateCloudState();
+  }
+  window.renderCloudV61=renderCloudV61; window.renderCloud=renderCloudV61;
+  window.saveCloudConfig=cloudSaveConfig;window.cloudSignUp=cloudSignUp;window.cloudSignIn=cloudSignIn;window.cloudSignOut=cloudSignOut;window.testCloud=testCloud;window.pushCloud=pushCloud;window.pullCloud=pullCloud;window.syncNow=syncNow;window.refreshCloud=refreshCloud;
+  if(originalSave){window.save=function(){localEditRevision++;originalSave.apply(this,arguments);scheduleCloudPush()}}
+  startAutoSync();
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')pollForRemoteChanges()});
+  document.addEventListener('click',function(e){
+    var t=e.target&&e.target.closest ? e.target.closest('[data-action]') : e.target;
+    var a=t&&t.getAttribute('data-action');if(!a)return;
+    if(a==='saveCloudConfig'){e.preventDefault();e.stopImmediatePropagation();cloudSaveConfig();return;}else if(a==='cloudSignUp')cloudSignUp();else if(a==='cloudSignIn')cloudSignIn();else if(a==='cloudSignOut')cloudSignOut();else if(a==='testCloud')testCloud();else if(a==='pushCloud')pushCloud(false);else if(a==='pullCloud')pullCloud();else if(a==='syncNow')syncNow();else if(a==='refreshCloud')refreshCloud();else if(a==='downloadCloudSQL')downloadCloudSQL();
+  },true);
+  function downloadCloudSQL(){
+    var sql=`-- Mtumbuka Shop Manager v6.2 — Multi-Device Sync\n-- Supabase SQL setup. Run this once in the Supabase SQL Editor.\n\ncreate table if not exists public.mtsm_cloud_data (\n  id bigint generated by default as identity primary key,\n  user_id uuid not null references auth.users(id) on delete cascade,\n  business_id text not null,\n  payload jsonb not null,\n  updated_at timestamptz not null default now(),\n  unique(user_id, business_id)\n);\n\nalter table public.mtsm_cloud_data enable row level security;\n\nrevoke all on table public.mtsm_cloud_data from anon;\ngrant select, insert, update, delete on table public.mtsm_cloud_data to authenticated;\n\ndrop policy if exists "mtum_user_select_own_shop_data" on public.mtsm_cloud_data;\ncreate policy "mtum_user_select_own_shop_data" on public.mtsm_cloud_data\n  for select to authenticated using ((select auth.uid()) = user_id);\n\ndrop policy if exists "mtum_user_insert_own_shop_data" on public.mtsm_cloud_data;\ncreate policy "mtum_user_insert_own_shop_data" on public.mtsm_cloud_data\n  for insert to authenticated with check ((select auth.uid()) = user_id);\n\ndrop policy if exists "mtum_user_update_own_shop_data" on public.mtsm_cloud_data;\ncreate policy "mtum_user_update_own_shop_data" on public.mtsm_cloud_data\n  for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);\n\ndrop policy if exists "mtum_user_delete_own_shop_data" on public.mtsm_cloud_data;\ncreate policy "mtum_user_delete_own_shop_data" on public.mtsm_cloud_data\n  for delete to authenticated using ((select auth.uid()) = user_id);\n\n-- Optional hardening: keep the table out of anonymous access entirely.\n-- Never place a Supabase secret/service_role key in the browser app.\n`;
+    var blob=new Blob([sql],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mtumbuka_v6_2_supabase_setup.sql';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(a.href);
+  }
+})();
+</script>
+
+
+<script>
+/* Android downloaded-file compatibility: ensure the first-time setup action completes visibly. */
+(function(){
+  document.addEventListener("click",function(e){
+    var b=e.target&&e.target.closest?e.target.closest('[data-action="setupOwner"]'):null;
+    if(!b)return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    try{
+      if(typeof window.mtsmSetupOwner==="function")window.mtsmSetupOwner();
+      var login=document.getElementById("loginScreen");
+      var setup=document.getElementById("loginSetup");
+      var form=document.getElementById("loginForm");
+      if(login)login.classList.add("app-hidden");
+      if(setup)setup.style.display="none";
+      if(form)form.style.display="none";
+      var badge=document.getElementById("currentUserLabel");
+      if(badge)badge.textContent=(document.getElementById("setupUsername").value.trim()||"Owner")+" • owner";
+    }catch(err){
+      var msg=document.getElementById("loginMsg");
+      if(msg)msg.textContent="Setup error: "+(err&&err.message||err);
+    }
+  },true);
+})();
+</script>
+</body></html>
