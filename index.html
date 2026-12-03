@@ -757,6 +757,7 @@ window.mtsmCloudRefreshUI=function(){
     }catch(e){setCloudMessage(e.message,'error')}
   }
   var localEditRevision=0, lastObservedRemote={}, pollBusy=false;
+  window.mtsmCloudLocalEdit=function(){localEditRevision++;};
   var dirtyKey='mtsm_cloud_local_dirty_v62';
   function syncKey(s,x){return 'mtsm_remote_seen_'+String(s.user_id)+'_'+String(x.activeBusinessId)}
   function localHasMeaningfulData(x){
