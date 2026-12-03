@@ -308,7 +308,7 @@ function $(id){return document.getElementById(id)}
 function money(n){return "MWK "+Math.round(Number(n)||0).toLocaleString()}
 function today(){return new Date().toISOString().slice(0,10)}
 function syncBusiness(){var b=db.businesses.find(function(x){return x.id===db.activeBusinessId});if(!b)return;b.name=db.meta.businessName;b.phone=db.meta.phone;b.address=db.meta.address;b.snapshot={products:db.products,sales:db.sales,purchases:db.purchases,expenses:db.expenses,customers:db.customers,targets:db.targets};}
-function save(){syncBusiness();MTSMStore.setItem(KEY,JSON.stringify(db));render();updateHeader();try{if(typeof window.mtsmScheduleCloudPush==="function")window.mtsmScheduleCloudPush();}catch(e){}}
+function save(){syncBusiness();MTSMStore.setItem(KEY,JSON.stringify(db));render();updateHeader();try{if(typeof window.mtsmCloudLocalEdit==="function")window.mtsmCloudLocalEdit();}catch(e){}try{if(typeof window.mtsmScheduleCloudPush==="function")window.mtsmScheduleCloudPush();}catch(e){}}
 function logAction(action,details){var u=currentUser();db.auditLog.push({id:Date.now()+Math.random(),at:new Date().toISOString(),user:u?u.username:"System",role:u?u.role:"system",action:action,details:details||"",business:db.meta.businessName||"Mtumbuka Shop"});if(db.auditLog.length>300)db.auditLog=db.auditLog.slice(-300);}
 function touch(){lastActivity=Date.now();}
 function enforceSession(){var u=currentUser(),m=Number(db.security&&db.security.sessionMinutes);if(!u||!m)return;if(Date.now()-lastActivity>m*60000){db.auth.currentUserId=null;MTSMStore.setItem(KEY,JSON.stringify(db));showLogin();alert("Your session expired for security. Please sign in again.");}}
