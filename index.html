@@ -909,9 +909,8 @@ window.mtsmCloudRefreshUI=function(){
 })();
 </script>
 
-
 <script>
-/* Android downloaded-file compatibility: ensure the first-time setup action completes visibly. */
+/* Android downloaded-file compatibility: first-time owner setup */
 (function(){
   document.addEventListener("click",function(e){
     var b=e.target&&e.target.closest?e.target.closest('[data-action="setupOwner"]'):null;
@@ -919,15 +918,11 @@ window.mtsmCloudRefreshUI=function(){
     e.preventDefault();
     e.stopImmediatePropagation();
     try{
-      if(typeof window.mtsmSetupOwner==="function")window.mtsmSetupOwner();
-      var login=document.getElementById("loginScreen");
-      var setup=document.getElementById("loginSetup");
-      var form=document.getElementById("loginForm");
-      if(login)login.classList.add("app-hidden");
-      if(setup)setup.style.display="none";
-      if(form)form.style.display="none";
-      var badge=document.getElementById("currentUserLabel");
-      if(badge)badge.textContent=(document.getElementById("setupUsername").value.trim()||"Owner")+" • owner";
+      if(typeof window.mtsmSetupOwner==="function"){
+        window.mtsmSetupOwner();
+      }else{
+        throw new Error("Owner setup is not ready. Please reload the app.");
+      }
     }catch(err){
       var msg=document.getElementById("loginMsg");
       if(msg)msg.textContent="Setup error: "+(err&&err.message||err);
